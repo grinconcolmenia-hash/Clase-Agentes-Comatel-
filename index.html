@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agentes para Comatel — Clase 3 — COLMEN IA</title>
+<link rel="stylesheet" href="_plantilla/colors_and_type.css">
+<link rel="stylesheet" href="_plantilla/class-system.css">
+<script src="_plantilla/deck-stage.js"></script>
+<style>
+  :root { --green:#12f280; --dark-green:#09562c; --blue:#0f3bfe; --near-black:#151716; --white:#fff; --red:#c0392b; }
+
+  /* ── Portada ── */
+  #s1 .cover-text { position:absolute; right:110px; top:50%; transform:translateY(-50%); width:1060px; text-align:right; display:flex; flex-direction:column; align-items:flex-end; z-index:5; }
+  #s1 h1 { font-family:"Anta",sans-serif; font-size:132px; line-height:0.96; letter-spacing:0.02em; color:var(--white); text-wrap:balance; margin-top:24px; }
+  #s1 h1 span { color:var(--green); }
+  #s1 .cover-line { width:120px; height:5px; background:var(--green); margin:36px 0; border-radius:3px; }
+  #s1 .cover-tag { font-family:"Poppins",sans-serif; font-weight:300; font-size:30px; color:rgba(255,255,255,0.72); letter-spacing:0.03em; }
+  #s1 .scrim { position:absolute; inset:0; background:linear-gradient(90deg, rgba(8,16,12,0) 32%, rgba(8,16,12,0.55) 68%, rgba(8,16,12,0.82) 100%); z-index:2; }
+
+  /* ── Cronograma ── */
+  .mod-card { position:relative; background:#fff; border:1.5px solid rgba(9,86,44,0.12); border-radius:20px; padding:34px 28px; box-shadow:0 8px 30px rgba(9,40,24,0.06); overflow:hidden; display:flex; flex-direction:column; }
+  .mod-card .mod-bar { position:absolute; top:0; left:0; right:0; height:5px; background:linear-gradient(135deg,#0f3bfe,#12f280); }
+  .mod-card .mod-num { font-family:"Anta",sans-serif; font-size:60px; color:var(--blue); line-height:1; }
+  .mod-card .mod-title { font-family:"Poppins",sans-serif; font-weight:700; font-size:25px; color:var(--near-black); margin-top:16px; line-height:1.2; }
+  .mod-card .mod-desc { font-family:"Poppins",sans-serif; font-size:20px; color:rgba(21,23,22,0.55); line-height:1.45; margin-top:12px; flex:1; }
+  .mod-card .mod-foot { font-family:"Poppins",sans-serif; font-weight:700; font-size:16px; letter-spacing:0.12em; text-transform:uppercase; color:var(--dark-green); margin-top:20px; padding-top:16px; border-top:1px solid rgba(9,86,44,0.12); }
+  .mod-card.active { background:linear-gradient(160deg,#0e3a22,#0a1c12); border-color:rgba(18,242,128,0.4); box-shadow:0 12px 40px rgba(18,242,128,0.18); }
+  .mod-card.active .mod-num { color:var(--green); }
+  .mod-card.active .mod-title { color:#fff; }
+  .mod-card.active .mod-desc { color:rgba(255,255,255,0.7); }
+  .mod-card.active .mod-foot { color:var(--green); border-top-color:rgba(18,242,128,0.25); }
+  .mod-card .badge-now { position:absolute; top:14px; right:16px; font-family:"Poppins",sans-serif; font-weight:700; font-size:13px; letter-spacing:0.14em; text-transform:uppercase; color:#06210f; background:var(--green); padding:5px 12px; border-radius:9999px; }
+
+  /* ── Mockups ── */
+  .mockup { background:#fff; border-radius:16px; box-shadow:0 18px 60px rgba(9,40,24,0.16); overflow:hidden; border:1.5px solid rgba(9,86,44,0.1); }
+  .mockup-bar { display:flex; align-items:center; gap:9px; padding:16px 20px; background:#f3f6f4; border-bottom:1.5px solid rgba(9,86,44,0.08); }
+  .mockup-bar i { width:13px; height:13px; border-radius:50%; display:block; }
+  .mockup-bar .r{background:#ff5f57}.mockup-bar .y{background:#febc2e}.mockup-bar .g{background:#28c840}
+  .mockup-bar span { margin-left:14px; font-family:"Poppins",sans-serif; font-size:18px; color:rgba(21,23,22,0.45); }
+  .mockup-body { padding:30px; }
+  .mockup.dark { border-color:rgba(18,242,128,0.18); }
+  .mockup.dark .mockup-bar { background:#0e1512; border-bottom-color:rgba(255,255,255,0.06); }
+  .mockup.dark .mockup-bar span { color:rgba(255,255,255,0.5); }
+
+  .ide-grid { display:grid; grid-template-columns:250px 1fr; height:500px; }
+  .ide-side { background:#0b1310; border-right:1px solid rgba(255,255,255,0.06); padding:20px 14px; font-family:"Poppins",sans-serif; }
+  .ide-side .side-h { font-size:14px; letter-spacing:0.14em; text-transform:uppercase; color:rgba(255,255,255,0.35); margin-bottom:14px; padding-left:6px; }
+  .tree-row { display:flex; align-items:center; gap:10px; padding:7px 8px; border-radius:8px; font-size:19px; color:rgba(255,255,255,0.7); }
+  .tree-row svg { width:17px; height:17px; stroke:rgba(255,255,255,0.5); fill:none; stroke-width:2; flex-shrink:0; }
+  .tree-row.ind { padding-left:26px; }
+  .tree-row.hl { background:rgba(18,242,128,0.12); color:#fff; }
+  .tree-row.hl svg { stroke:var(--green); }
+  .tree-row.dim { color:rgba(255,255,255,0.32); font-style:italic; }
+  .ide-main { background:#0a120e; padding:26px 30px; font-family:"Poppins",sans-serif; }
+  .term-line { font-size:20px; line-height:1.55; }
+  .term-line.cmd { color:var(--green); }
+  .term-line.out { color:rgba(255,255,255,0.55); }
+  .term-ok { color:var(--green); }
+
+  .code-ed { background:#0a120e; font-family:"Poppins",sans-serif; font-size:20px; line-height:1.7; padding:0; }
+  .code-row { display:flex; }
+  .code-row .ln { width:54px; flex-shrink:0; text-align:right; padding-right:18px; color:rgba(255,255,255,0.25); font-size:17px; user-select:none; }
+  .code-row .ct { color:rgba(255,255,255,0.82); white-space:pre-wrap; }
+  .code-fm { border-left:3px solid var(--green); background:rgba(18,242,128,0.06); }
+  .code-key { color:var(--green); }
+  .code-com { color:rgba(255,255,255,0.4); }
+
+  /* ── Anatomía cards (qué es un agente) ── */
+  .anat-card { position:relative; overflow:hidden; background:#fff; border:1.5px solid rgba(9,86,44,0.12); border-radius:22px; padding:40px 36px; box-shadow:0 10px 36px rgba(9,40,24,0.08); display:flex; flex-direction:column; gap:14px; }
+  .anat-card.loop { background:linear-gradient(160deg,#0e3a22,#0a1c12); border-color:rgba(18,242,128,0.4); box-shadow:0 14px 44px rgba(18,242,128,0.2); }
+  .anat-card.loop .anat-name { color:#fff; }
+  .anat-card.loop .anat-desc { color:rgba(255,255,255,0.72); }
+  .anat-name { font-family:"Anta",sans-serif; font-size:34px; color:var(--near-black); }
+  .anat-desc { font-family:"Poppins",sans-serif; font-size:22px; color:rgba(21,23,22,0.6); line-height:1.5; }
+  .strip-dark { background:linear-gradient(135deg,#0e1a14,#0a120e); border-radius:18px; padding:26px 40px; display:flex; align-items:center; gap:22px; }
+
+  /* ── Tabla mental (anatomía empresa) ── */
+  .mind-row { display:grid; grid-template-columns:1fr 64px 1.55fr; align-items:stretch; gap:0; margin-bottom:18px; }
+  .mind-tech { display:flex; align-items:center; gap:22px; background:#fff; border:1.5px solid rgba(9,86,44,0.12); border-radius:16px; padding:26px 30px; box-shadow:0 6px 22px rgba(9,40,24,0.05); }
+  .mind-tech .tname { font-family:"Anta",sans-serif; font-size:31px; color:var(--near-black); }
+  .mind-eq { display:flex; align-items:center; justify-content:center; font-family:"Anta",sans-serif; font-size:34px; color:var(--green); }
+  .mind-biz { display:flex; flex-direction:column; justify-content:center; background:rgba(18,242,128,0.08); border:1.5px solid rgba(18,242,128,0.28); border-radius:16px; padding:22px 34px; }
+  .mind-biz b { font-family:"Poppins",sans-serif; font-weight:700; font-size:28px; color:var(--dark-green); }
+  .mind-biz span { font-family:"Poppins",sans-serif; font-size:22px; color:rgba(21,23,22,0.6); line-height:1.4; margin-top:4px; }
+
+  /* ── Divisor ── */
+  .div-eyebrow { font-family:"Poppins",sans-serif; font-weight:600; font-size:28px; letter-spacing:0.18em; text-transform:uppercase; color:rgba(18,242,128,0.7); margin-bottom:32px; }
+  .div-h2 { font-family:"Anta",sans-serif; font-size:104px; color:#fff; line-height:1.0; letter-spacing:0.02em; }
+  .div-h2 span { color:var(--green); }
+  .div-tag { font-family:"Tilt Neon",sans-serif; font-size:44px; color:rgba(255,255,255,0.6); margin-top:28px; }
+
+  /* ── Comparación 2 columnas ── */
+  .vs-two { display:grid; grid-template-columns:1fr 1fr; gap:34px; margin-top:38px; }
+  .vs-card { position:relative; overflow:hidden; border-radius:22px; padding:44px 44px; box-shadow:0 14px 44px rgba(9,40,24,0.1); }
+  .vs-card.pos { background:rgba(18,242,128,0.07); border:1.5px solid rgba(9,86,44,0.3); }
+  .vs-card.neg { background:rgba(214,69,69,0.055); border:1.5px solid rgba(214,69,69,0.3); }
+  .vs-card.neutral { background:#fff; border:1.5px solid rgba(9,86,44,0.14); }
+  .vs-head { font-family:"Anta",sans-serif; font-size:38px; margin-bottom:6px; }
+  .vs-card.pos .vs-head, .vs-card.neutral.hl .vs-head { color:var(--dark-green); }
+  .vs-card.neg .vs-head { color:var(--red); }
+  .vs-card.neutral .vs-head { color:var(--near-black); }
+  .vs-sub { font-family:"Tilt Neon",sans-serif; font-size:28px; color:rgba(21,23,22,0.5); margin-bottom:24px; }
+  .li-row { display:flex; align-items:flex-start; gap:15px; margin-bottom:15px; font-family:"Poppins",sans-serif; font-size:23px; color:rgba(21,23,22,0.78); line-height:1.4; }
+  .li-row svg { width:26px; height:26px; flex-shrink:0; margin-top:2px; fill:none; stroke-width:2.4; stroke-linecap:round; stroke-linejoin:round; }
+  .li-row.ok svg { stroke:var(--green); }
+  .li-row.no svg { stroke:var(--red); }
+  .frase-strip { margin-top:30px; background:linear-gradient(135deg,#0e1a14,#0a120e); border-radius:18px; padding:28px 44px; display:flex; align-items:center; gap:20px; }
+  .frase-strip span { font-family:"Tilt Neon",sans-serif; font-size:32px; color:#fff; line-height:1.25; }
+  .frase-strip b { color:var(--green); }
+
+  /* ── Cuándo se carga ── */
+  .load-row { display:grid; grid-template-columns:290px 1fr 300px; align-items:center; gap:28px; background:#fff; border:1.5px solid rgba(9,86,44,0.12); border-radius:18px; padding:26px 34px; box-shadow:0 6px 24px rgba(9,40,24,0.05); margin-bottom:20px; }
+  .load-name { display:flex; align-items:center; gap:16px; font-family:"Anta",sans-serif; font-size:28px; color:var(--near-black); }
+  .load-track { height:16px; border-radius:9px; background:rgba(9,86,44,0.1); overflow:hidden; }
+  .load-fill { height:100%; border-radius:9px; background:linear-gradient(90deg,#0f9d5a,#12f280); }
+  .load-when { font-family:"Poppins",sans-serif; font-size:21px; color:rgba(21,23,22,0.66); line-height:1.35; }
+  .load-when b { color:var(--dark-green); }
+
+  /* ── Patrones grid ── */
+  .pat-card { position:relative; overflow:hidden; background:#fff; border:1.5px solid rgba(9,86,44,0.12); border-radius:20px; padding:30px 32px; box-shadow:0 8px 30px rgba(9,40,24,0.07); display:flex; flex-direction:column; gap:10px; }
+  .pat-card.hl { background:linear-gradient(160deg,#0e3a22,#0a1c12); border-color:rgba(18,242,128,0.4); box-shadow:0 12px 40px rgba(18,242,128,0.18); }
+  .pat-card.hl .pat-name, .pat-card.hl .pat-desc { color:#fff; }
+  .pat-card.hl .pat-desc { color:rgba(255,255,255,0.72); }
+  .pat-head { display:flex; align-items:center; gap:16px; }
+  .pat-num { font-family:"Anta",sans-serif; font-size:28px; color:var(--green); }
+  .pat-name { font-family:"Anta",sans-serif; font-size:26px; color:var(--near-black); }
+  .pat-desc { font-family:"Poppins",sans-serif; font-size:21px; color:rgba(21,23,22,0.62); line-height:1.4; }
+  .pat-when { margin-top:auto; font-family:"Poppins",sans-serif; font-size:19px; color:var(--dark-green); background:rgba(18,242,128,0.1); border-radius:10px; padding:9px 15px; }
+  .pat-card.hl .pat-when { color:#06210f; background:var(--green); font-weight:600; }
+
+  /* ── Blueprint ── */
+  .bp-grid { display:grid; grid-template-columns:420px 1fr; gap:30px; margin-top:30px; }
+  .bp-agent { background:linear-gradient(160deg,#0e3a22,#0a1c12); border:1.5px solid rgba(18,242,128,0.4); border-radius:24px; padding:44px 40px; box-shadow:0 18px 54px rgba(18,242,128,0.18); position:relative; overflow:hidden; display:flex; flex-direction:column; justify-content:center; }
+  .bp-agent .glow { position:absolute; top:-70px; left:-70px; width:280px; height:280px; background:radial-gradient(circle, rgba(18,242,128,0.3) 0%, transparent 70%); border-radius:50%; }
+  .bp-pieces { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+  .bp-piece { background:#fff; border:1.5px solid rgba(9,86,44,0.12); border-radius:18px; padding:26px 28px; box-shadow:0 8px 28px rgba(9,40,24,0.07); display:flex; flex-direction:column; gap:10px; }
+  .bp-role { align-self:flex-start; font-family:"Poppins",sans-serif; font-weight:700; font-size:14px; letter-spacing:0.12em; text-transform:uppercase; border-radius:20px; padding:5px 14px; }
+  .bp-role.reglas { color:var(--blue); background:rgba(15,59,254,0.08); }
+  .bp-role.proceso { color:var(--dark-green); background:rgba(18,242,128,0.12); }
+  .bp-role.datos { color:#b8860b; background:rgba(184,134,11,0.1); }
+  .bp-pname { font-family:"Anta",sans-serif; font-size:26px; color:var(--near-black); }
+  .bp-pdesc { font-family:"Poppins",sans-serif; font-size:19px; color:rgba(21,23,22,0.6); line-height:1.4; }
+
+  /* ── Criterios / opciones / pruebas (cards) ── */
+  .g-card { position:relative; overflow:hidden; background:#fff; border:1.5px solid rgba(9,86,44,0.12); border-radius:20px; padding:34px 34px; box-shadow:0 8px 30px rgba(9,40,24,0.07); display:flex; flex-direction:column; gap:12px; }
+  .g-card.hl { background:linear-gradient(160deg,#0e3a22,#0a1c12); border-color:rgba(18,242,128,0.4); box-shadow:0 12px 40px rgba(18,242,128,0.18); }
+  .g-card.hl .g-name { color:#fff; } .g-card.hl .g-desc { color:rgba(255,255,255,0.72); }
+  .g-num { font-family:"Anta",sans-serif; font-size:26px; color:var(--green); }
+  .g-name { font-family:"Anta",sans-serif; font-size:28px; color:var(--near-black); }
+  .g-desc { font-family:"Poppins",sans-serif; font-size:21px; color:rgba(21,23,22,0.64); line-height:1.45; }
+  .g-badge { align-self:flex-start; font-family:"Poppins",sans-serif; font-weight:700; font-size:15px; letter-spacing:0.1em; text-transform:uppercase; color:#06210f; background:var(--green); border-radius:20px; padding:5px 14px; }
+
+  .ej-tip { margin-top:24px; display:flex; align-items:center; gap:14px; background:linear-gradient(135deg,#0e1a14,#0a120e); border-radius:16px; padding:22px 34px; }
+  .ej-tip b { font-family:"Poppins",sans-serif; font-weight:800; font-size:16px; letter-spacing:0.12em; text-transform:uppercase; color:var(--green); flex-shrink:0; }
+  .ej-tip span { font-family:"Poppins",sans-serif; font-size:23px; color:rgba(255,255,255,0.9); }
+
+  /* ── Worksheet ── */
+  .ws-card { background:#fff; border:1.5px solid rgba(9,86,44,0.14); border-radius:22px; padding:36px 40px; box-shadow:0 12px 44px rgba(9,40,24,0.1); }
+  .ws-field { display:flex; align-items:flex-start; gap:18px; padding:16px 0; border-bottom:1.5px dashed rgba(9,86,44,0.18); }
+  .ws-field:last-child { border-bottom:none; }
+  .ws-badge { width:36px; height:36px; border-radius:10px; background:var(--blue); color:#fff; font-family:"Anta",sans-serif; font-size:18px; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  .ws-label { font-family:"Poppins",sans-serif; font-size:22px; color:var(--near-black); line-height:1.35; }
+  .ws-label b { color:var(--dark-green); }
+  .aid-card { background:linear-gradient(160deg,#0e3a22,#0a1c12); border:1.5px solid rgba(18,242,128,0.35); border-radius:22px; padding:34px 34px; display:flex; flex-direction:column; gap:18px; box-shadow:0 12px 40px rgba(18,242,128,0.15); }
+  .aid-h { font-family:"Poppins",sans-serif; font-weight:700; font-size:17px; letter-spacing:0.12em; text-transform:uppercase; color:var(--green); }
+  .aid-row { display:flex; align-items:center; gap:14px; font-family:"Poppins",sans-serif; font-size:23px; color:#fff; }
+  .aid-row .q { color:rgba(255,255,255,0.7); }
+  .aid-row svg { width:22px; height:22px; stroke:var(--green); fill:none; stroke-width:2.4; flex-shrink:0; }
+  .aid-row .a { font-family:"Anta",sans-serif; color:var(--green); font-size:22px; }
+
+  /* ── Contacto ── */
+</style>
+</head>
+<body>
+<deck-stage width="1920" height="1080">
+
+  <!-- ══ 01 · PORTADA ══ -->
+  <section data-label="01 Portada" id="s1">
+    <div class="bg" style="background-image:url('assets/c3-cover.png')"></div>
+    <div class="scrim"></div>
+    <div class="cover-text">
+      <div class="eyebrow-chip" style="align-self:flex-end"><span class="dot"></span>COLMEN IA · CAPACITACIÓN · CLASE 3</div>
+      <h1>CONSTRUYE<br><span>AGENTES</span></h1>
+      <div class="cover-line"></div>
+      <div class="cover-tag">De chatbot a agente — hoy construimos uno en vivo</div>
+    </div>
+  </section>
+
+  <!-- ══ 02 · DÓNDE ESTAMOS ══ -->
+  <section data-label="02 Dónde estamos" id="s2">
+    <div class="bg" style="background-image:url('assets/27305c4d-0438-4220-8cac-38d08a9cf427.jpg')"></div>
+    <div style="position:absolute; inset:0; padding:100px 120px;">
+      <div class="label-tag dark">Curso · 4 módulos para que Comatel opere con IA</div>
+      <div class="title-anta dark" style="font-size:72px;">Estamos en el <span style="color:var(--dark-green)">Módulo 3</span></div>
+      <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:26px; margin-top:52px;">
+        <div class="mod-card"><div class="mod-bar"></div><div class="mod-num">01</div><div class="mod-title">Fundamentos + pensamiento sistemático</div><div class="mod-desc">Setup, fundamentos y método para descomponer tareas en flujos.</div><div class="mod-foot">Visto</div></div>
+        <div class="mod-card"><div class="mod-bar"></div><div class="mod-num">02</div><div class="mod-title">Claude Design</div><div class="mod-desc">Un design system y, con él, presentación, brochure y página web.</div><div class="mod-foot">Visto</div></div>
+        <div class="mod-card active"><span class="badge-now">Hoy</span><div class="mod-bar"></div><div class="mod-num">03</div><div class="mod-title">Agentes de IA</div><div class="mod-desc">Anatomía de un agente y construcción en vivo de un Agente Cotizador.</div><div class="mod-foot">Agentes</div></div>
+        <div class="mod-card"><div class="mod-bar"></div><div class="mod-num">04</div><div class="mod-title">Agentes de IA · Parte 2</div><div class="mod-desc">Agentes avanzados: pipelines, paralelos y automatización — subimos de arquitectura.</div><div class="mod-foot">Agentes</div></div>
+      </div>
+      <div style="margin-top:40px; background:linear-gradient(135deg,#0e1a14,#0a120e); border-radius:16px; padding:26px 40px; display:flex; align-items:center; justify-content:space-between;">
+        <div style="font-family:'Poppins',sans-serif; color:#fff; font-size:27px;"><strong style="color:var(--green)">Hoy:</strong> qué es un agente, su anatomía, y construimos un Cotizador de punta a punta</div>
+        <div style="font-family:'Poppins',sans-serif; color:rgba(255,255,255,0.5); font-size:22px;">Claude Code ES un agente</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ 03 · QUÉ ES UN AGENTE (DEFINICIÓN) ══ -->
+  <section data-label="03 Qué es un agente" id="sqa">
+    <div class="bg" style="background-image:url('assets/27305c4d-0438-4220-8cac-38d08a9cf427.jpg')"></div>
+    <div style="position:absolute; inset:0; display:grid; grid-template-columns:1fr 720px; gap:80px; padding:100px 120px; align-items:center;">
+      <div>
+        <div class="eyebrow-chip"><span class="dot"></span>Según Anthropic · Building Effective Agents</div>
+        <div class="title-anta dark" style="font-size:88px; margin-top:24px; line-height:1.02;">¿Qué es un <span style="color:var(--dark-green)">agente</span>?</div>
+        <div class="body-text dark" style="font-size:29px; margin-top:30px; line-height:1.6;">Los agentes son sistemas donde los LLMs <strong>dirigen dinámicamente sus propios procesos</strong> y el uso de herramientas, manteniendo el <strong>control sobre cómo</strong> logran las tareas. El agente decide por sí mismo <strong>qué pasos dar, qué herramienta usar y cuándo</strong> — en lugar de seguir un guion que le escribiste.</div>
+      </div>
+      <div class="qa-figure">
+        <img src="assets/c3-agent.png" alt="Agente">
+      </div>
+    </div>
+  </section>
+
+  <style>
+    #sqa .qa-figure { position:relative; height:820px; border-radius:28px; overflow:hidden;
+      border:2px solid rgba(18,242,128,0.5);
+      background:radial-gradient(ellipse at 50% 30%, #16271e, #060d0a 72%);
+      box-shadow:0 24px 72px rgba(9,40,24,0.28), 0 0 56px rgba(18,242,128,0.2), inset 0 0 70px rgba(0,0,0,0.4); }
+    #sqa .qa-figure img { width:100%; height:100%; object-fit:cover; object-position:center 44%; display:block; }
+    #sqa .qa-figure::before { content:""; position:absolute; top:16px; left:16px; width:30px; height:30px; border-top:3px solid rgba(18,242,128,0.85); border-left:3px solid rgba(18,242,128,0.85); }
+    #sqa .qa-figure::after { content:""; position:absolute; bottom:16px; right:16px; width:30px; height:30px; border-bottom:3px solid rgba(18,242,128,0.85); border-right:3px solid rgba(18,242,128,0.85); }
+  </style>
+
+  <!-- ══ 04 · WORKFLOW vs AGENTE ══ -->
+  <section data-label="04 Workflow vs Agente" id="s3">
+    <div class="bg" style="background-image:url('assets/27305c4d-0438-4220-8cac-38d08a9cf427.jpg')"></div>
+    <div style="position:absolute; inset:0; padding:56px 120px; display:flex; flex-direction:column; justify-content:center;">
+      <div class="eyebrow-chip"><span class="dot"></span>Según Anthropic · Building Effective Agents</div>
+      <div class="title-anta dark" style="font-size:64px; margin-top:20px;">Workflow <span style="font-family:'Poppins',sans-serif; color:var(--dark-green); font-weight:300;">&ne;</span> <span style="color:var(--dark-green)">Agente</span></div>
+      <div class="def-head-sub">Dos tipos de <b style="color:var(--dark-green)">sistemas agénticos</b> — y casi todos los confunden.</div>
+
+      <div class="def-grid">
+        <!-- WORKFLOW -->
+        <div class="def-card wf">
+          <div class="def-top"><span class="def-h">Workflow</span><span class="def-tag">RUTA PREDEFINIDA</span></div>
+          <div class="def-svg">
+            <svg viewBox="0 0 620 150" preserveAspectRatio="xMidYMid meet">
+              <line x1="45" y1="75" x2="575" y2="75" stroke="#c2ccd4" stroke-width="3"/>
+              <!-- chevrons -->
+              <polyline points="106,68 114,75 106,82" fill="none" stroke="#9aa7b2" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              <polyline points="239,68 247,75 239,82" fill="none" stroke="#9aa7b2" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              <polyline points="372,68 380,75 372,82" fill="none" stroke="#9aa7b2" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              <polyline points="505,68 513,75 505,82" fill="none" stroke="#9aa7b2" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              <!-- start -->
+              <circle cx="45" cy="75" r="26" fill="#fff" stroke="#7c8b99" stroke-width="3"/>
+              <polygon points="38,64 38,86 61,75" fill="#7c8b99"/>
+              <!-- steps -->
+              <rect x="149" y="47" width="56" height="56" rx="13" fill="#fff" stroke="#7c8b99" stroke-width="3"/>
+              <text x="177" y="76" text-anchor="middle" dominant-baseline="central" font-family="Anta" font-size="26" fill="#55636e">1</text>
+              <rect x="282" y="47" width="56" height="56" rx="13" fill="#fff" stroke="#7c8b99" stroke-width="3"/>
+              <text x="310" y="76" text-anchor="middle" dominant-baseline="central" font-family="Anta" font-size="26" fill="#55636e">2</text>
+              <rect x="415" y="47" width="56" height="56" rx="13" fill="#fff" stroke="#7c8b99" stroke-width="3"/>
+              <text x="443" y="76" text-anchor="middle" dominant-baseline="central" font-family="Anta" font-size="26" fill="#55636e">3</text>
+              <!-- end -->
+              <circle cx="575" cy="75" r="26" fill="#fff" stroke="#7c8b99" stroke-width="3"/>
+              <polyline points="564,75 572,84 587,66" fill="none" stroke="#7c8b99" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="def-cap"><strong style="color:#475569;">Tú</strong> defines el camino. El modelo ejecuta pasos fijos, en orden.</div>
+        </div>
+
+        <!-- AGENTE -->
+        <div class="def-card ag">
+          <div class="def-top"><span class="def-h">Agente</span><span class="def-tag">DECIDE SU CAMINO</span></div>
+          <div class="def-svg">
+            <svg viewBox="0 0 620 260" preserveAspectRatio="xMidYMid meet">
+              <!-- glow -->
+              <circle cx="200" cy="130" r="98" fill="#12f280" opacity="0.10"/>
+              <!-- loop ring -->
+              <circle class="loopspin" cx="200" cy="130" r="90" fill="none" stroke="#12f280" stroke-width="4" stroke-dasharray="9 8" opacity="0.9"/>
+              <polygon points="194,44 214,38 208,58" fill="#12f280"/>
+              <!-- center node -->
+              <circle cx="200" cy="130" r="58" fill="#0a1c12" stroke="#12f280" stroke-width="3"/>
+              <text x="200" y="130" text-anchor="middle" dominant-baseline="central" font-family="Anta" font-size="30" fill="#12f280">LLM</text>
+              <!-- connectors -->
+              <path d="M292 118 L 420 60" fill="none" stroke="#12f280" stroke-width="2" opacity="0.5"/>
+              <path d="M300 130 L 420 130" fill="none" stroke="#12f280" stroke-width="2" opacity="0.5"/>
+              <path d="M292 142 L 420 200" fill="none" stroke="#12f280" stroke-width="2" opacity="0.5"/>
+              <!-- tool chips -->
+              <g>
+                <rect x="420" y="36" width="168" height="48" rx="12" fill="#fff"/>
+                <svg x="436" y="48" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#09562c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <text x="472" y="60" dominant-baseline="central" font-family="Poppins" font-size="21" fill="#0a1c12">buscar</text>
+              </g>
+              <g>
+                <rect x="420" y="106" width="168" height="48" rx="12" fill="#fff"/>
+                <svg x="436" y="118" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#09562c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                <text x="472" y="130" dominant-baseline="central" font-family="Poppins" font-size="21" fill="#0a1c12">código</text>
+              </g>
+              <g>
+                <rect x="420" y="176" width="168" height="48" rx="12" fill="#fff"/>
+                <svg x="436" y="188" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#09562c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20z"/></svg>
+                <text x="472" y="200" dominant-baseline="central" font-family="Poppins" font-size="21" fill="#0a1c12">web</text>
+              </g>
+            </svg>
+          </div>
+          <div class="def-cap"><strong style="color:#fff;">El modelo</strong> decide qué paso dar y qué herramienta usar — y repite hasta lograrlo.</div>
+        </div>
+      </div>
+
+      <!-- lifecycle -->
+      <div class="life">
+        <span class="life-pill">Instrucción</span>
+        <span class="life-arrow"><svg viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18"/></svg></span>
+        <span class="life-pill">Planea</span>
+        <span class="life-arrow"><svg viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18"/></svg></span>
+        <span class="life-pill loop"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15A9 9 0 1 1 18.36 5.64L23 10"/></svg>Actúa + verifica</span>
+        <span class="life-arrow"><svg viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18"/></svg></span>
+        <span class="life-pill" style="color:#06210f; background:var(--green); border-color:var(--green);">Objetivo</span>
+      </div>
+    </div>
+  </section>
+
+  <style>
+    #s3 .def-head-sub { font-family:"Poppins",sans-serif; font-size:26px; color:rgba(21,23,22,0.55); margin-top:10px; }
+    #s3 .def-grid { display:grid; grid-template-columns:1fr 1fr; gap:32px; margin-top:28px; }
+    #s3 .def-card { position:relative; overflow:hidden; border-radius:24px; padding:32px 40px; display:flex; flex-direction:column; }
+    #s3 .def-card.wf { background:#fff; border:1.5px solid rgba(9,86,44,0.14); box-shadow:0 14px 44px rgba(9,40,24,0.08); }
+    #s3 .def-card.ag { background:linear-gradient(160deg,#0e3a22,#0a1c12); border:1.5px solid rgba(18,242,128,0.4); box-shadow:0 18px 54px rgba(18,242,128,0.2); }
+    #s3 .def-top { display:flex; align-items:baseline; gap:16px; }
+    #s3 .def-h { font-family:"Anta",sans-serif; font-size:40px; }
+    #s3 .wf .def-h { color:#5b6b78; }
+    #s3 .ag .def-h { color:#fff; }
+    #s3 .def-tag { font-family:"Poppins",sans-serif; font-weight:700; font-size:18px; letter-spacing:0.1em; }
+    #s3 .wf .def-tag { color:#a0acb6; }
+    #s3 .ag .def-tag { color:var(--green); }
+    #s3 .def-svg { height:220px; display:flex; align-items:center; justify-content:center; margin:14px 0; }
+    #s3 .def-svg svg { width:100%; height:100%; }
+    #s3 .def-cap { font-family:"Poppins",sans-serif; font-size:23px; line-height:1.4; }
+    #s3 .wf .def-cap { color:rgba(21,23,22,0.58); }
+    #s3 .ag .def-cap { color:rgba(255,255,255,0.75); }
+    #s3 .life { margin-top:26px; display:flex; align-items:center; justify-content:center; gap:16px; }
+    #s3 .life-pill { font-family:"Poppins",sans-serif; font-weight:600; font-size:24px; color:var(--dark-green); background:#fff; border:1.5px solid rgba(9,86,44,0.2); border-radius:9999px; padding:14px 30px; display:flex; align-items:center; gap:10px; box-shadow:0 6px 20px rgba(9,40,24,0.05); }
+    #s3 .life-pill.loop { background:var(--dark-green); color:#fff; border-color:var(--dark-green); }
+    #s3 .life-pill.loop svg { stroke:var(--green); }
+    #s3 .life-arrow svg { width:26px; height:26px; stroke:rgba(9,86,44,0.4); fill:none; stroke-width:2.5; stroke-linecap:round; stroke-linejoin:round; }
+  </style>
+
+  <!-- ══ 05 · ANATOMÍA — LOADOUT (ESTRELLA) ══ -->
+  <section data-label="07 Anatomía del agente" id="s7">
+    <div class="bg" style="background-image:url('assets/c2-divisor.png')"></div>
+    <div class="s7-scrim"></div>
+
+    <div class="s7-frame">
+      <img src="assets/c3-agent.png" alt="Agente 3D">
+      <span class="s7-plate">Tu agente</span>
+    </div>
+    <svg class="s7-hud" viewBox="0 0 1920 1080">
+      <!-- connectors character → cards -->
+      <path class="link-g" d="M622 350 C 770 351, 860 353, 966 353"/>
+      <circle class="dot-g" cx="972" cy="353" r="8"/>
+      <path class="link-b" d="M622 648 C 770 625, 862 606, 966 603"/>
+      <circle class="dot-b" cx="972" cy="603" r="8"/>
+      <path class="link-c" d="M622 892 C 770 872, 862 856, 966 853"/>
+      <circle class="dot-c" cx="972" cy="853" r="8"/>
+    </svg>
+
+    <!-- header -->
+    <div class="s7-head">
+      <div class="eyebrow-chip"><span class="dot"></span>La anatomía · tu loadout</div>
+      <div class="s7-title">Equipa tu <span>agente</span></div>
+    </div>
+
+    <!-- CARD 1 · CEREBRO -->
+    <div class="s7-card" style="top:248px; --a:#12f280; --ag:rgba(18,242,128,0.30);">
+      <div class="hex"><svg viewBox="0 0 24 24" fill="none" stroke="#031409" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.5"/><path d="M12 3a4 4 0 0 0-4 4 4 4 0 0 0-2 7 4 4 0 0 0 4 5 4 4 0 0 0 8 0 4 4 0 0 0 4-5 4 4 0 0 0-2-7 4 4 0 0 0-4-4z"/></svg></div>
+      <div class="s7-body">
+        <div class="s7-slot">Cabeza · el cerebro</div>
+        <div class="s7-name">CLAUDE.md</div>
+        <div class="s7-desc">Las reglas y el contexto que tu agente <strong style="color:#eafff4;">SIEMPRE</strong> tiene presente.</div>
+      </div>
+      <div class="s7-rar">Núcleo</div>
+    </div>
+
+    <!-- CARD 2 · HERRAMIENTAS -->
+    <div class="s7-card" style="top:498px; --a:#4d86ff; --ag:rgba(77,134,255,0.30);">
+      <div class="hex"><svg viewBox="0 0 24 24" fill="none" stroke="#03102a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 1-5.4 5.4L4 17v3h3l5.3-5.3a4 4 0 0 0 5.4-5.4l-2 2-2-2 2-2z"/></svg></div>
+      <div class="s7-body">
+        <div class="s7-slot" style="color:#7aa6ff;">Manos · equipables</div>
+        <div class="s7-name">Skills</div>
+        <div class="s7-desc">Las herramientas que <strong style="color:#dbe8ff;">elige y usa</strong> según la tarea.</div>
+        <div class="s7-inv">
+          <span class="s7-chip">cotizar</span>
+          <span class="s7-chip">generar-pdf</span>
+          <span class="s7-chip ghost">+ equipa más</span>
+        </div>
+      </div>
+      <div class="s7-rar" style="color:#7aa6ff; border-color:#4d86ff;">Equipables</div>
+    </div>
+
+    <!-- CARD 3 · ZAPATOS -->
+    <div class="s7-card" style="top:748px; --a:#10e6c4; --ag:rgba(16,230,196,0.28);">
+      <div class="hex"><svg viewBox="0 0 24 24" fill="none" stroke="#02201b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16v-2.4C4 11.5 3 10.5 3 8c0-2.7 1.5-6 4.5-6C9.4 2 10 3.8 10 5.5c0 3.1-2 5.7-2 8.7V16a2 2 0 1 1-4 0Z"/><path d="M20 20v-2.4c0-2.1 1-3.1 1-5.6 0-2.7-1.5-6-4.5-6C14.6 6 14 7.8 14 9.5c0 3.1 2 5.7 2 8.7V20a2 2 0 1 0 4 0Z"/></svg></div>
+      <div class="s7-body">
+        <div class="s7-slot" style="color:#4fe9d1;">Pies · los zapatos</div>
+        <div class="s7-name">Conectores MCP</div>
+        <div class="s7-desc">Lo <strong style="color:#c9fff6;">llevan a tus sistemas</strong> — correo, CRM, catálogo de precios.</div>
+      </div>
+      <div class="s7-rar" style="color:#4fe9d1; border-color:#10e6c4;">Accesos</div>
+    </div>
+  </section>
+
+  <style>
+    #s7 .s7-scrim { position:absolute; inset:0; z-index:1;
+      background:
+        radial-gradient(circle at 21% 32%, rgba(18,242,128,0.20), transparent 42%),
+        radial-gradient(circle at 80% 74%, rgba(77,134,255,0.18), transparent 46%),
+        linear-gradient(180deg, rgba(6,12,9,0.90), rgba(4,9,7,0.95)); }
+    #s7 .s7-frame { position:absolute; left:80px; top:200px; width:540px; height:806px; z-index:2; pointer-events:none;
+      border-radius:26px; overflow:hidden; border:2px solid rgba(18,242,128,0.55);
+      background:radial-gradient(ellipse at 50% 32%, #16271e, #060d0a 72%);
+      box-shadow:0 24px 72px rgba(0,0,0,0.6), 0 0 56px rgba(18,242,128,0.22), inset 0 0 70px rgba(0,0,0,0.5); }
+    #s7 .s7-frame img { width:100%; height:100%; object-fit:cover; object-position:center 46%; display:block; }
+    #s7 .s7-frame::before { content:""; position:absolute; top:16px; left:16px; width:32px; height:32px; border-top:3px solid var(--green); border-left:3px solid var(--green); opacity:0.9; }
+    #s7 .s7-frame::after { content:""; position:absolute; bottom:16px; right:16px; width:32px; height:32px; border-bottom:3px solid var(--green); border-right:3px solid var(--green); opacity:0.9; }
+    #s7 .s7-plate { position:absolute; left:50%; bottom:22px; transform:translateX(-50%); z-index:3;
+      font-family:"Poppins",sans-serif; font-weight:700; font-size:18px; letter-spacing:0.18em; text-transform:uppercase;
+      color:#06210f; background:var(--green); border-radius:9999px; padding:9px 26px; box-shadow:0 0 26px rgba(18,242,128,0.6); }
+    #s7 .s7-hud { position:absolute; inset:0; width:100%; height:100%; z-index:3; pointer-events:none; }
+    #s7 .bone { fill:none; stroke:#12f280; stroke-width:3.5; stroke-linecap:round; filter:drop-shadow(0 0 5px rgba(18,242,128,0.7)); }
+    #s7 .node { fill:#0a1c12; stroke:#12f280; stroke-width:3; filter:drop-shadow(0 0 4px rgba(18,242,128,0.6)); }
+    #s7 .ring-g { fill:none; stroke:#12f280; stroke-width:3; opacity:0.85; filter:drop-shadow(0 0 12px rgba(18,242,128,0.9)); }
+    #s7 .ring-b { fill:none; stroke:#4d86ff; stroke-width:3; opacity:0.85; filter:drop-shadow(0 0 12px rgba(77,134,255,0.9)); }
+    #s7 .ring-c { fill:none; stroke:#10e6c4; stroke-width:3; opacity:0.85; filter:drop-shadow(0 0 12px rgba(16,230,196,0.9)); }
+    #s7 .dot-g { fill:#12f280; filter:drop-shadow(0 0 8px rgba(18,242,128,0.95)); }
+    #s7 .dot-b { fill:#4d86ff; filter:drop-shadow(0 0 8px rgba(77,134,255,0.95)); }
+    #s7 .dot-c { fill:#10e6c4; filter:drop-shadow(0 0 8px rgba(16,230,196,0.95)); }
+    #s7 .link-g { fill:none; stroke:#12f280; stroke-width:2.5; stroke-dasharray:9 7; opacity:0.9; filter:drop-shadow(0 0 4px rgba(18,242,128,0.5)); animation:dashflow 3.8s linear infinite; }
+    #s7 .link-b { fill:none; stroke:#4d86ff; stroke-width:2.5; stroke-dasharray:9 7; opacity:0.9; filter:drop-shadow(0 0 4px rgba(77,134,255,0.5)); animation:dashflow 4.2s linear infinite; }
+    #s7 .link-c { fill:none; stroke:#10e6c4; stroke-width:2.5; stroke-dasharray:9 7; opacity:0.9; filter:drop-shadow(0 0 4px rgba(16,230,196,0.5)); animation:dashflow 4.6s linear infinite; }
+
+    #s7 .s7-head { position:absolute; left:120px; top:66px; z-index:5; }
+    #s7 .s7-title { font-family:"Anta",sans-serif; font-size:66px; color:#fff; letter-spacing:0.02em; margin-top:20px; line-height:1; }
+    #s7 .s7-title span { color:var(--green); }
+    #s7 .s7-sub { font-family:"Poppins",sans-serif; font-size:25px; color:rgba(255,255,255,0.6); margin-top:16px; max-width:780px; }
+
+    #s7 .s7-card { position:absolute; left:980px; width:800px; height:210px; border-radius:22px; padding:26px 34px; z-index:3;
+      display:flex; align-items:center; gap:30px;
+      background:linear-gradient(145deg, rgba(15,28,21,0.94), rgba(8,15,11,0.94));
+      border:1.5px solid var(--a); z-index:4;
+      box-shadow:0 20px 56px rgba(0,0,0,0.55), 0 0 36px var(--ag), inset 0 1px 0 rgba(255,255,255,0.06);
+      backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); }
+    #s7 .s7-card::before { content:""; position:absolute; top:14px; left:14px; width:22px; height:22px; border-top:2px solid var(--a); border-left:2px solid var(--a); opacity:0.75; }
+    #s7 .s7-card::after  { content:""; position:absolute; bottom:14px; right:14px; width:22px; height:22px; border-bottom:2px solid var(--a); border-right:2px solid var(--a); opacity:0.75; }
+    #s7 .hex { width:112px; height:112px; flex-shrink:0; display:flex; align-items:center; justify-content:center;
+      clip-path:polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+      background:linear-gradient(150deg, var(--a), rgba(0,0,0,0.25)); box-shadow:0 0 26px var(--ag); }
+    #s7 .hex svg { width:52px; height:52px; }
+    #s7 .s7-body { display:flex; flex-direction:column; }
+    #s7 .s7-slot { font-family:"Poppins",sans-serif; font-weight:700; font-size:17px; letter-spacing:0.16em; text-transform:uppercase; color:var(--green); }
+    #s7 .s7-name { font-family:"Anta",sans-serif; font-size:40px; color:#fff; line-height:1; margin:6px 0 9px; }
+    #s7 .s7-desc { font-family:"Poppins",sans-serif; font-size:22px; color:rgba(255,255,255,0.66); line-height:1.4; max-width:470px; }
+    #s7 .s7-inv { display:flex; gap:10px; margin-top:14px; }
+    #s7 .s7-chip { font-family:"Poppins",sans-serif; font-size:18px; color:#dbe8ff; background:rgba(77,134,255,0.16); border:1.5px solid rgba(77,134,255,0.45); border-radius:9px; padding:7px 15px; }
+    #s7 .s7-chip.ghost { color:rgba(219,232,255,0.6); background:transparent; border-style:dashed; }
+    #s7 .s7-rar { margin-left:auto; align-self:flex-start; font-family:"Poppins",sans-serif; font-weight:700; font-size:15px; letter-spacing:0.12em; text-transform:uppercase; color:var(--a); background:rgba(255,255,255,0.04); border:1.5px solid var(--a); border-radius:20px; padding:7px 16px; }
+  </style>
+
+  <!-- ══ 08 · CUÁNDO SE CARGA CADA COSA ══ -->
+  <section data-label="08 Cuándo se carga cada cosa" id="s8">
+    <div class="bg" style="background-image:url('assets/27305c4d-0438-4220-8cac-38d08a9cf427.jpg')"></div>
+    <div style="position:absolute; inset:0; padding:80px 120px; display:flex; flex-direction:column; justify-content:center;">
+      <div class="label-tag dark">"¿Y por qué no meto todo en el CLAUDE.md?"</div>
+      <div class="title-anta dark" style="font-size:58px; margin-bottom:38px;">Cada pieza se carga en <span style="color:var(--dark-green)">momentos distintos</span></div>
+
+      <div class="load-row">
+        <div class="load-name"><div class="icon-box" style="width:46px;height:46px;border-radius:12px;"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>CLAUDE.md</div>
+        <div class="load-track"><div class="load-fill" style="width:100%;"></div></div>
+        <div class="load-when"><b>Siempre</b>, al inicio de cada sesión.</div>
+      </div>
+      <div class="load-row">
+        <div class="load-name"><div class="icon-box" style="width:46px;height:46px;border-radius:12px;"><svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div>Skills</div>
+        <div class="load-track"><div class="load-fill" style="width:42%;"></div></div>
+        <div class="load-when"><b>Solo cuando son relevantes</b> — por eso pueden ser largas sin costo.</div>
+      </div>
+      <div class="load-row">
+        <div class="load-name"><div class="icon-box" style="width:46px;height:46px;border-radius:12px;"><svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></div>Conectores MCP</div>
+        <div class="load-track"><div class="load-fill" style="width:28%;"></div></div>
+        <div class="load-when"><b>Cuando la tarea lo pide.</b></div>
+      </div>
+      <div class="ej-tip"><b>Por eso</b><span>Cada línea del CLAUDE.md se paga en <strong>cada</strong> sesión; las skills se pagan solo cuando se usan. Un CLAUDE.md gordo diluye lo que sí importa.</span></div>
+    </div>
+  </section>
+
+  <!-- ══ 09 · DIVISOR — TIPOS DE AGENTES ══ -->
+  <section data-label="09 Divisor — Tipos de agentes" id="tadiv">
+    <div class="bg" style="background-image:url('assets/c2-divisor.png')"></div>
+    <div class="content" style="padding:100px 180px;">
+      <div class="div-eyebrow">Arquitecturas agénticas · 5 patrones</div>
+      <h2 class="div-h2">TIPOS DE <span>AGENTES</span></h2>
+      <div class="div-tag">Del agente único a los equipos jerárquicos — sube solo cuando se quede corto</div>
+    </div>
+  </section>
+
+  <!-- ══ 09a · MONOLÍTICO ══ -->
+  <section data-label="09a Autónomo Monolítico" id="ta1">
+    <div class="bg" style="background-image:url('assets/27305c4d-0438-4220-8cac-38d08a9cf427.jpg')"></div>
+    <div class="arch-wrap">
+      <div class="arch-left">
+        <div class="eyebrow-chip"><span class="dot"></span>Tipos de agentes · 01 / 05</div>
+        <div class="arch-title">Agente autónomo <span>monolítico</span></div>
+        <div class="arch-desc">Un único LLM dirige de forma dinámica su propio razonamiento y el uso de herramientas. Actúa en un <strong style="color:var(--dark-green)">bucle cerrado</strong> de percepción → razonamiento → acción, sin seguir una secuencia rígida cableada.</div>
+        <div class="arch-tag">Ideal para: tareas de principio a fin en una sesión</div>
+      </div>
+      <div class="arch-panel">
+        <svg viewBox="0 0 900 690">
+          <defs><marker id="ag1" markerWidth="9" markerHeight="9" refX="6.5" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#12f280"/></marker>
+          <radialGradient id="orbG" cx="38%" cy="30%" r="82%"><stop offset="0%" stop-color="#1c6642"/><stop offset="55%" stop-color="#0b2016"/><stop offset="100%" stop-color="#05100a"/></radialGradient>
+          <radialGradient id="orbB" cx="38%" cy="30%" r="82%"><stop offset="0%" stop-color="#274a97"/><stop offset="55%" stop-color="#0b1830"/><stop offset="100%" stop-color="#060c18"/></radialGradient>
+          <radialGradient id="orbC" cx="38%" cy="30%" r="82%"><stop offset="0%" stop-color="#0f6f5e"/><stop offset="55%" stop-color="#072019"/><stop offset="100%" stop-color="#04120e"/></radialGradient>
+          <radialGradient id="auraG" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#12f280" stop-opacity="0.32"/><stop offset="70%" stop-color="#12f280" stop-opacity="0.05"/><stop offset="100%" stop-color="#12f280" stop-opacity="0"/></radialGradient></defs>
+          <circle class="aura" cx="450" cy="345" r="230" fill="url(#auraG)"/>
+          <circle class="flow" cx="450" cy="345" r="168" stroke-dasharray="11 10" opacity="0.5"/>
+          <polygon points="606,300 626,322 598,330" fill="#12f280" opacity="0.75"/>
+          <line class="flow" x1="450" y1="345" x2="450" y2="150" opacity="0.55"/>
+          <line class="flow" x1="450" y1="345" x2="700" y2="345" opacity="0.55"/>
+          <line class="flow" x1="450" y1="345" x2="450" y2="540" opacity="0.55"/>
+          <line class="flow" x1="450" y1="345" x2="200" y2="345" opacity="0.55"/>
+          <g><circle class="nb" cx="450" cy="132" r="44"/><svg x="428" y="110" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#4d86ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></g>
+          <g><circle class="nb" cx="720" cy="345" r="44"/><svg x="698" y="323" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#4d86ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></g>
+          <g><circle class="nb" cx="450" cy="558" r="44"/><svg x="428" y="536" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#4d86ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2v6M15 2v6M6 8h12v3a6 6 0 0 1-12 0z"/><path d="M12 17v5"/></svg></g>
+          <g><circle class="nb" cx="180" cy="345" r="44"/><svg x="158" y="323" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#4d86ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20z"/></svg></g>
+          <circle class="core" cx="450" cy="345" r="72"/>
+          <svg x="420" y="312" width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="#12f280" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.5"/><path d="M12 3a4 4 0 0 0-4 4 4 4 0 0 0-2 7 4 4 0 0 0 4 5 4 4 0 0 0 8 0 4 4 0 0 0 4-5 4 4 0 0 0-2-7 4 4 0 0 0-4-4z"/></svg>
+          <text class="txs" x="450" y="640" font-size="24">percepción → razonamiento → acción</text>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ 09b · ORQUESTADOR-TRABAJADORES ══ -->
+  <section data-label="09b Orquestador-Trabajadores" id="ta2">
+    <div class="bg" style="background-image:url('assets/27305c4d-0438-4220-8cac-38d08a9cf427.jpg')"></div>
+    <div class="arch-wrap">
+      <div class="arch-left">
+        <div class="eyebrow-chip"><span class="dot"></span>Tipos de agentes · 02 / 05</div>
+        <div class="arch-title">Orquestador y <span>trabajadores</span></div>
+        <div class="arch-desc">Un modelo central descompone una tarea compleja en subtareas, <strong style="color:var(--dark-green)">delega</strong> a trabajadores especializados y <strong style="color:var(--dark-green)">consolida</strong> sus respuestas en un resultado unificado.</div>
+        <div class="arch-tag">Ideal para: procesos con alta variabilidad</div>
+      </div>
+      <div class="arch-panel">
+        <svg viewBox="0 0 900 690">
+          <defs><marker id="ag2" markerWidth="9" markerHeight="9" refX="6.5" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#12f280"/></marker>
+          <marker id="ab2" markerWidth="9" markerHeight="9" refX="6.5" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#4d86ff"/></marker></defs>
+          <circle class="aura" cx="450" cy="185" r="215" fill="url(#auraG)"/>
+          <path class="flow" d="M380 210 L250 430" marker-end="url(#ag2)"/>
+          <path class="flowb" d="M290 452 L410 250" marker-end="url(#ab2)"/>
+          <line class="flow" x1="450" y1="228" x2="450" y2="432" marker-end="url(#ag2)"/>
+          <path class="flow" d="M520 210 L650 430" marker-end="url(#ag2)"/>
+          <path class="flowb" d="M610 452 L490 250" marker-end="url(#ab2)"/>
+          <text class="txs" x="300" y="330" font-size="21" text-anchor="start" fill="#12f280" opacity="0.85">delega</text>
+          <text class="txs" x="600" y="330" font-size="21" text-anchor="end" fill="#4d86ff" opacity="0.85">consolida</text>
+          <circle class="core" cx="450" cy="160" r="66"/>
+          <svg x="422" y="130" width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#12f280" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          <text class="tx" x="450" y="250" font-size="23">Orquestador</text>
+          <g><circle class="ng" cx="230" cy="478" r="48"/><svg x="206" y="454" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#12f280" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg></g>
+          <g><circle class="nb" cx="450" cy="478" r="48"/><svg x="426" y="454" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#4d86ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg></g>
+          <g><circle class="nc" cx="670" cy="478" r="48"/><svg x="646" y="454" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#10e6c4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg></g>
+          <text class="txs" x="450" y="600" font-size="23">agentes trabajadores especializados</text>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ 09c · EVALUADOR-OPTIMIZADOR ══ -->
+  <section data-label="09c Evaluador-Optimizador" id="ta3">
+    <div class="bg" style="background-image:url('assets/27305c4d-0438-4220-8cac-38d08a9cf427.jpg')"></div>
+    <div class="arch-wrap">
+      <div class="arch-left">
+        <div class="eyebrow-chip"><span class="dot"></span>Tipos de agentes · 03 / 05</div>
+        <div class="arch-title">Evaluador y <span>optimizador</span></div>
+        <div class="arch-desc">Un agente <strong style="color:var(--dark-green)">generador</strong> propone y un agente <strong style="color:var(--dark-green)">evaluador</strong> lo critica según criterios formales. Si hay errores, entrega feedback para que el generador refine — en iteraciones sucesivas.</div>
+        <div class="arch-tag">Ideal para: cuando la calidad importa más que la velocidad</div>
+      </div>
+      <div class="arch-panel">
+        <svg viewBox="0 0 900 690">
+          <defs><marker id="ag3" markerWidth="9" markerHeight="9" refX="6.5" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#12f280"/></marker>
+          <marker id="ab3" markerWidth="9" markerHeight="9" refX="6.5" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#4d86ff"/></marker></defs>
+          <circle class="aura" cx="450" cy="345" r="250" fill="url(#auraG)"/>
+          <path class="flow" d="M320 268 C 420 200, 480 200, 578 268" marker-end="url(#ag3)"/>
+          <text class="txs" x="450" y="205" font-size="22" fill="#12f280" opacity="0.9">propone</text>
+          <path class="flowb" d="M580 422 C 480 490, 420 490, 322 422" marker-end="url(#ab3)"/>
+          <text class="txs" x="450" y="500" font-size="22" fill="#4d86ff" opacity="0.9">feedback</text>
+          <circle class="core" cx="280" cy="345" r="72"/>
+          <svg x="250" y="313" width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="#12f280" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="14" y2="17"/></svg>
+          <text class="tx" x="280" y="452" font-size="23">Generador</text>
+          <circle class="nb" cx="620" cy="345" r="72"/>
+          <svg x="590" y="315" width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="#4d86ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><polyline points="8.5 11 10.5 13 14 9"/></svg>
+          <text class="tx" x="620" y="452" font-size="23">Evaluador</text>
+          <text class="txs" x="450" y="610" font-size="23">itera hasta la aprobación</text>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ 09d · PIZARRA COMPARTIDA ══ -->
+  <section data-label="09d Pizarra compartida" id="ta4">
+    <div class="bg" style="background-image:url('assets/27305c4d-0438-4220-8cac-38d08a9cf427.jpg')"></div>
+    <div class="arch-wrap">
+      <div class="arch-left">
+        <div class="eyebrow-chip"><span class="dot"></span>Tipos de agentes · 04 / 05</div>
+        <div class="arch-title">Espacio de trabajo <span>compartido</span></div>
+        <div class="arch-desc">Varios agentes comparten un área común de persistencia. Todos observan y modifican, de forma <strong style="color:var(--dark-green)">secuencial</strong>, el mismo historial — aportando sobre el contexto que dejaron sus predecesores.</div>
+        <div class="arch-tag">Ideal para: contexto compartido y acumulativo</div>
+      </div>
+      <div class="arch-panel">
+        <svg viewBox="0 0 900 690">
+          <circle class="aura" cx="450" cy="380" r="255" fill="url(#auraG)"/>
+          <line class="flow" x1="180" y1="220" x2="330" y2="380" opacity="0.6"/>
+          <line class="flow" x1="360" y1="150" x2="410" y2="360" opacity="0.6"/>
+          <line class="flow" x1="540" y1="150" x2="490" y2="360" opacity="0.6"/>
+          <line class="flow" x1="720" y1="220" x2="570" y2="380" opacity="0.6"/>
+          <rect class="board" x="270" y="360" width="360" height="240" rx="18"/>
+          <line x1="305" y1="410" x2="595" y2="410" stroke="#12f280" stroke-width="3" opacity="0.6"/>
+          <line x1="305" y1="450" x2="560" y2="450" stroke="#12f280" stroke-width="3" opacity="0.4"/>
+          <line x1="305" y1="490" x2="590" y2="490" stroke="#12f280" stroke-width="3" opacity="0.4"/>
+          <line x1="305" y1="530" x2="520" y2="530" stroke="#12f280" stroke-width="3" opacity="0.3"/>
+          <text class="txs" x="450" y="576" font-size="21" fill="rgba(255,255,255,0.55)">historial del proyecto</text>
+          <g><circle class="ng" cx="180" cy="176" r="42"/><svg x="158" y="154" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#12f280" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg></g>
+          <g><circle class="nb" cx="360" cy="120" r="42"/><svg x="338" y="98" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#4d86ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg></g>
+          <g><circle class="nc" cx="540" cy="120" r="42"/><svg x="518" y="98" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#10e6c4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg></g>
+          <g><circle class="ng" cx="720" cy="176" r="42"/><svg x="698" y="154" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#12f280" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg></g>
+          <text class="tx" x="450" y="636" font-size="22">una pizarra, todos escriben</text>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ 09e · JERÁRQUICOS ══ -->
+  <section data-label="09f Equipos Jerárquicos" id="ta6">
+    <div class="bg" style="background-image:url('assets/27305c4d-0438-4220-8cac-38d08a9cf427.jpg')"></div>
+    <div class="arch-wrap">
+      <div class="arch-left">
+        <div class="eyebrow-chip"><span class="dot"></span>Tipos de agentes · 05 / 05</div>
+        <div class="arch-title">Equipos <span>jerárquicos</span></div>
+        <div class="arch-desc">Estructura a los agentes en capas, como una empresa. Los <strong style="color:var(--dark-green)">estrategas</strong> delegan a equipos de nivel medio, que controlan a los <strong style="color:var(--dark-green)">sub-agentes técnicos</strong> de la ejecución final.</div>
+        <div class="arch-tag">Ideal para: proyectos grandes y multi-nivel</div>
+      </div>
+      <div class="arch-panel">
+        <svg viewBox="0 0 900 690">
+          <circle class="aura" cx="450" cy="300" r="270" fill="url(#auraG)"/>
+          <line class="flow" x1="450" y1="180" x2="300" y2="330" opacity="0.6"/>
+          <line class="flow" x1="450" y1="180" x2="600" y2="330" opacity="0.6"/>
+          <line class="flow" x1="300" y1="390" x2="220" y2="520" opacity="0.5"/>
+          <line class="flow" x1="300" y1="390" x2="380" y2="520" opacity="0.5"/>
+          <line class="flow" x1="600" y1="390" x2="520" y2="520" opacity="0.5"/>
+          <line class="flow" x1="600" y1="390" x2="680" y2="520" opacity="0.5"/>
+          <g><circle class="core" cx="450" cy="120" r="58"/><svg x="426" y="96" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#12f280" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18M5 20V9l7-5 7 5v11M9 20v-6h6v6"/></svg><text class="txs" x="450" y="210" font-size="20">Estratega</text></g>
+          <g><circle class="nb" cx="300" cy="360" r="48"/><svg x="278" y="338" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#4d86ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg></g>
+          <g><circle class="nb" cx="600" cy="360" r="48"/><svg x="578" y="338" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#4d86ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg></g>
+          <text class="txs" x="450" y="360" font-size="20">Especialistas</text>
+          <g><circle class="nc" cx="220" cy="552" r="36"/><svg x="200" y="532" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#10e6c4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 4v3M12 17v3M4 12h3M17 12h3M6 6l2 2M16 16l2 2M18 6l-2 2M8 16l-2 2"/></svg></g>
+          <circle class="nc" cx="380" cy="552" r="36"/><svg x="360" y="532" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#10e6c4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 4v3M12 17v3M4 12h3M17 12h3M6 6l2 2M16 16l2 2M18 6l-2 2M8 16l-2 2"/></svg>
+          <circle class="nc" cx="520" cy="552" r="36"/><svg x="500" y="532" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#10e6c4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 4v3M12 17v3M4 12h3M17 12h3M6 6l2 2M16 16l2 2M18 6l-2 2M8 16l-2 2"/></svg>
+          <circle class="nc" cx="680" cy="552" r="36"/><svg x="660" y="532" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#10e6c4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 4v3M12 17v3M4 12h3M17 12h3M6 6l2 2M16 16l2 2M18 6l-2 2M8 16l-2 2"/></svg>
+          <text class="txs" x="450" y="632" font-size="20">Sub-agentes · ejecución</text>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <style>
+    .arch-wrap { position:absolute; inset:0; display:grid; grid-template-columns:590px 1fr; gap:54px; padding:80px 100px; align-items:center; z-index:2; }
+    .arch-left { display:flex; flex-direction:column; }
+    .arch-title { font-family:"Anta",sans-serif; font-size:50px; color:var(--near-black); line-height:1.06; margin-top:20px; }
+    .arch-title span { color:var(--dark-green); }
+    .arch-desc { font-family:"Poppins",sans-serif; font-size:25px; line-height:1.55; color:rgba(21,23,22,0.72); margin-top:22px; }
+    .arch-tag { align-self:flex-start; margin-top:28px; font-family:"Poppins",sans-serif; font-weight:600; font-size:20px; color:var(--dark-green); background:rgba(18,242,128,0.1); border:1.5px solid rgba(18,242,128,0.3); border-radius:9999px; padding:11px 24px; }
+    .arch-panel { position:relative; height:812px; border-radius:26px; overflow:hidden;
+      background:
+        radial-gradient(circle at 24px 24px, rgba(18,242,128,0.05) 1.3px, transparent 1.7px) 0 0 / 34px 34px,
+        radial-gradient(130% 105% at 50% -14%, rgba(18,242,128,0.15), transparent 62%),
+        radial-gradient(130% 105% at 50% 114%, rgba(15,59,254,0.11), transparent 62%),
+        linear-gradient(160deg, #0e1c16, #060d0a 76%);
+      border:1.5px solid rgba(18,242,128,0.34);
+      box-shadow:0 26px 76px rgba(9,40,24,0.34), 0 0 56px rgba(18,242,128,0.15), inset 0 1px 0 rgba(255,255,255,0.06), inset 0 0 130px rgba(0,0,0,0.5); }
+    .arch-panel::before { content:""; position:absolute; top:16px; left:16px; width:32px; height:32px; border-top:3px solid rgba(18,242,128,0.85); border-left:3px solid rgba(18,242,128,0.85); z-index:3; }
+    .arch-panel::after { content:""; position:absolute; bottom:16px; right:16px; width:32px; height:32px; border-bottom:3px solid rgba(18,242,128,0.85); border-right:3px solid rgba(18,242,128,0.85); z-index:3; }
+    .arch-panel > svg { position:absolute; inset:0; width:100%; height:100%; }
+    .arch-panel .aura { filter:blur(7px); }
+    .arch-panel .core { fill:url(#orbG); stroke:#12f280; stroke-width:3.5; filter:drop-shadow(0 0 5px rgba(18,242,128,0.95)) drop-shadow(0 0 22px rgba(18,242,128,0.45)); }
+    .arch-panel .ng { fill:url(#orbG); stroke:#12f280; stroke-width:3; filter:drop-shadow(0 0 5px rgba(18,242,128,0.85)) drop-shadow(0 0 16px rgba(18,242,128,0.4)); }
+    .arch-panel .nb { fill:url(#orbB); stroke:#4d86ff; stroke-width:3; filter:drop-shadow(0 0 5px rgba(77,134,255,0.85)) drop-shadow(0 0 16px rgba(77,134,255,0.4)); }
+    .arch-panel .nc { fill:url(#orbC); stroke:#10e6c4; stroke-width:3; filter:drop-shadow(0 0 5px rgba(16,230,196,0.85)) drop-shadow(0 0 16px rgba(16,230,196,0.4)); }
+    .arch-panel .board { fill:rgba(18,242,128,0.06); stroke:#12f280; stroke-width:2; filter:drop-shadow(0 0 14px rgba(18,242,128,0.4)); }
+    .arch-panel .glass { fill:rgba(77,134,255,0.05); stroke:rgba(120,160,255,0.55); stroke-width:2; stroke-dasharray:8 5; }
+    .arch-panel .flow { fill:none; stroke:#12f280; stroke-width:3; opacity:0.92; stroke-linecap:round; stroke-dasharray:12 9; filter:drop-shadow(0 0 5px rgba(18,242,128,0.55)); animation:dashflow 3.6s linear infinite; }
+    .arch-panel .flowb { fill:none; stroke:#4d86ff; stroke-width:3; stroke-dasharray:9 7; opacity:0.9; stroke-linecap:round; filter:drop-shadow(0 0 5px rgba(77,134,255,0.5)); animation:dashflow 4.2s linear infinite; }
+    .arch-panel .dim { opacity:0.28; filter:none; animation:none; }
+    .arch-panel .aura { animation:auraPulse 5s ease-in-out infinite; }
+    @keyframes dashflow { to { stroke-dashoffset:-336; } }
+    @keyframes auraPulse { 0%,100% { opacity:0.72; } 50% { opacity:1; } }
+    #s3 .loopspin { animation:dashflow 5s linear infinite; }
+    .arch-panel .tx { font-family:"Anta",sans-serif; fill:#fff; text-anchor:middle; letter-spacing:0.02em; }
+    .arch-panel .txs { font-family:"Poppins",sans-serif; fill:rgba(255,255,255,0.62); text-anchor:middle; letter-spacing:0.03em; }
+  </style>
+
+  <!-- ══ 10 · DIVISOR — EL PROYECTO DE HOY ══ -->
+  <section data-label="10 Divisor — El proyecto de hoy" id="s10">
+    <div class="bg" style="background-image:url('assets/c2-divisor.png')"></div>
+    <div class="content" style="padding:100px 180px;">
+      <div class="div-eyebrow">Manos a la obra</div>
+      <h2 class="div-h2">EL PROYECTO<br><span>DE HOY</span></h2>
+      <div class="div-tag">Construimos, en vivo, un Agente Cotizador</div>
+    </div>
+  </section>
+
+  <!-- ══ 11 · BLUEPRINT (ESTRELLA) ══ -->
+  <section data-label="11 Blueprint del Cotizador" id="s11">
+    <div class="bg" style="background-image:url('assets/27305c4d-0438-4220-8cac-38d08a9cf427.jpg')"></div>
+    <div style="position:absolute; inset:0; padding:64px 100px; display:flex; flex-direction:column; justify-content:center;">
+      <div class="label-tag dark">El plano · antes de tocar el teclado</div>
+      <div class="title-anta dark" style="font-size:56px;">El <span style="color:var(--dark-green)">Agente Cotizador</span></div>
+      <div class="bp-grid">
+        <div class="bp-agent">
+          <div class="glow"></div>
+          <div style="font-family:'Poppins',sans-serif; font-weight:600; font-size:22px; letter-spacing:0.16em; text-transform:uppercase; color:var(--green); margin-bottom:14px;">El agente</div>
+          <div style="font-family:'Anta',sans-serif; font-size:52px; color:#fff; line-height:1.0;">AGENTE<br>COTIZADOR</div>
+          <div style="font-family:'Poppins',sans-serif; font-size:23px; color:rgba(255,255,255,0.7); margin-top:20px;">Cuatro piezas, cada una con una responsabilidad clara.</div>
+        </div>
+        <div class="bp-pieces">
+          <div class="bp-piece">
+            <div class="bp-role reglas">Reglas</div>
+            <div class="bp-pname">CLAUDE.md</div>
+            <div class="bp-pdesc">Identidad y reglas: COP, IVA, descuento máximo, vigencia, qué nunca prometer.</div>
+          </div>
+          <div class="bp-piece">
+            <div class="bp-role proceso">Proceso</div>
+            <div class="bp-pname">Skill · cotizar</div>
+            <div class="bp-pdesc">Qué datos pedir, cómo calcular (precio × cantidad + IVA), estructura y numeración.</div>
+          </div>
+          <div class="bp-piece">
+            <div class="bp-role proceso">Proceso</div>
+            <div class="bp-pname">Skill · generar-pdf</div>
+            <div class="bp-pdesc">Convierte la cotización aprobada en un PDF con el formato de la empresa.</div>
+          </div>
+          <div class="bp-piece">
+            <div class="bp-role datos">Datos</div>
+            <div class="bp-pname">Conector MCP</div>
+            <div class="bp-pdesc">El catálogo de precios vive FUERA del agente. Actualizarlo no toca al agente.</div>
+          </div>
+        </div>
+      </div>
+      <div class="ej-tip"><b>La clave</b><span>Las <strong>reglas</strong> viven en el CLAUDE.md, el <strong>proceso</strong> en las skills, los <strong>datos</strong> en el conector. Esa separación es lo que hace mantenible a un agente.</span></div>
+    </div>
+  </section>
+
+  <!-- ══ 12 · SETUP EN VS CODE ══ -->
+  <section data-label="12 Setup en VS Code" id="s12">
+    <div class="bg" style="background-image:url('assets/27305c4d-0438-4220-8cac-38d08a9cf427.jpg')"></div>
+    <div style="position:absolute; inset:0; display:grid; grid-template-columns:1fr 1000px; gap:70px; padding:90px 100px 90px 120px; align-items:center;">
+      <div>
+        <div class="label-tag dark">Setup</div>
+        <div class="title-anta dark" style="font-size:64px; line-height:1.05;">Carpeta vacía, <span style="color:var(--dark-green)">terminal abierta</span></div>
+        <div class="body-text dark" style="font-size:28px; margin-top:20px;">Claude Code vive en tu terminal; VS Code te deja <strong>ver los archivos que va creando</strong> en tiempo real — por eso el explorador siempre visible.</div>
+        <div style="margin-top:28px; display:flex; flex-direction:column; gap:14px;">
+          <div style="display:flex; align-items:center; gap:16px;"><span style="width:38px;height:38px;border-radius:50%;background:rgba(15,59,254,0.1);border:1.5px solid var(--blue);color:var(--blue);font-family:'Anta',sans-serif;font-size:18px;display:flex;align-items:center;justify-content:center;">1</span><span style="font-family:'Poppins',sans-serif;font-size:24px;color:rgba(21,23,22,0.78);">Carpeta vacía: <strong>agente-cotizador</strong></span></div>
+          <div style="display:flex; align-items:center; gap:16px;"><span style="width:38px;height:38px;border-radius:50%;background:rgba(15,59,254,0.1);border:1.5px solid var(--blue);color:var(--blue);font-family:'Anta',sans-serif;font-size:18px;display:flex;align-items:center;justify-content:center;">2</span><span style="font-family:'Poppins',sans-serif;font-size:24px;color:rgba(21,23,22,0.78);">Terminal integrada — <strong>Ctrl + ñ</strong></span></div>
+          <div style="display:flex; align-items:center; gap:16px;"><span style="width:38px;height:38px;border-radius:50%;background:rgba(15,59,254,0.1);border:1.5px solid var(--blue);color:var(--blue);font-family:'Anta',sans-serif;font-size:18px;display:flex;align-items:center;justify-content:center;">3</span><span style="font-family:'Poppins',sans-serif;font-size:24px;color:rgba(21,23,22,0.78);">Corre <strong>claude</strong> y empezamos a construir</span></div>
+        </div>
+      </div>
+      <div class="mockup dark">
+        <div class="mockup-bar"><i class="r"></i><i class="y"></i><i class="g"></i><span>agente-cotizador — Visual Studio Code</span></div>
+        <div class="ide-grid">
+          <div class="ide-side">
+            <div class="side-h">Explorador</div>
+            <div class="tree-row dim"><svg viewBox="0 0 24 24"><path d="M3 7l2-3h5l2 3h8a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z"/></svg>(carpeta vacía)</div>
+            <div style="margin-top:20px; padding:14px; border:1.5px dashed rgba(18,242,128,0.3); border-radius:12px; font-family:'Poppins',sans-serif; font-size:16px; color:rgba(18,242,128,0.7); line-height:1.4;">Aquí van a ir apareciendo CLAUDE.md, .claude/skills/…</div>
+          </div>
+          <div class="ide-main">
+            <div class="side-h" style="font-family:'Poppins',sans-serif;font-size:14px;letter-spacing:0.14em;text-transform:uppercase;color:rgba(255,255,255,0.3);margin-bottom:18px;">Terminal — Ctrl + ñ</div>
+            <div class="term-line cmd">› claude</div>
+            <div class="term-line out" style="margin-top:6px;">● Claude Code — listo en <span style="color:#fff;">/agente-cotizador</span></div>
+            <div class="term-line out" style="margin-top:14px;">Carpeta vacía. Todo lo que construyamos</div>
+            <div class="term-line out">va a aparecer a la izquierda, en vivo.</div>
+            <div class="term-line cmd" style="margin-top:16px;">› _</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ 13 · QUÉ ES UN SKILL (PRIMERO) ══ -->
+  <section data-label="13 Qué es un Skill" id="s13">
+    <div class="bg" style="background-image:url('assets/27305c4d-0438-4220-8cac-38d08a9cf427.jpg')"></div>
+    <div style="position:absolute; inset:0; display:grid; grid-template-columns:1fr 980px; gap:64px; padding:80px 100px 80px 120px; align-items:center;">
+      <div>
+        <div class="label-tag dark">Empezamos por aquí · lo primero que generamos</div>
+        <div class="title-anta dark" style="font-size:62px; line-height:1.05;">¿Qué es un <span style="color:var(--dark-green)">Skill</span>?</div>
+        <div class="body-text dark" style="font-size:28px; margin-top:20px;">Un <strong>playbook</strong> que Claude activa solo cuando la tarea lo pide.</div>
+        <div style="font-family:'Poppins',sans-serif; font-weight:700; font-size:20px; letter-spacing:0.1em; text-transform:uppercase; color:var(--dark-green); margin-top:30px; margin-bottom:14px;">Qué debe contener</div>
+        <div style="display:flex; flex-direction:column; gap:13px;">
+          <div style="display:flex; align-items:flex-start; gap:14px;"><span style="color:var(--dark-green);font-size:26px;line-height:1.25;">›</span><span style="font-family:'Poppins',sans-serif;font-size:23px;color:rgba(21,23,22,0.78);">Carpeta <strong>.claude/skills/nombre/</strong> con un <strong>SKILL.md</strong></span></div>
+          <div style="display:flex; align-items:flex-start; gap:14px;"><span style="color:var(--dark-green);font-size:26px;line-height:1.25;">›</span><span style="font-family:'Poppins',sans-serif;font-size:23px;color:rgba(21,23,22,0.78);"><strong>Frontmatter:</strong> name + description</span></div>
+          <div style="display:flex; align-items:flex-start; gap:14px;"><span style="color:var(--dark-green);font-size:26px;line-height:1.25;">›</span><span style="font-family:'Poppins',sans-serif;font-size:23px;color:rgba(21,23,22,0.78);">La <strong>description</strong> es el <strong>gatillo</strong>: las frases que la activan</span></div>
+          <div style="display:flex; align-items:flex-start; gap:14px;"><span style="color:var(--dark-green);font-size:26px;line-height:1.25;">›</span><span style="font-family:'Poppins',sans-serif;font-size:23px;color:rgba(21,23,22,0.78);">El <strong>cuerpo</strong>: el procedimiento en pasos numerados, no un ensayo</span></div>
+        </div>
+      </div>
+      <div class="mockup dark">
+        <div class="mockup-bar"><i class="r"></i><i class="y"></i><i class="g"></i><span>.claude/skills/generar-pdf/SKILL.md</span></div>
+        <div class="mockup-body code-ed" style="padding:24px 10px;">
+          <div class="code-row code-fm"><span class="ln">1</span><span class="ct code-com">---</span></div>
+          <div class="code-row code-fm"><span class="ln">2</span><span class="ct"><span class="code-key">name:</span> generar-pdf</span></div>
+          <div class="code-row code-fm"><span class="ln">3</span><span class="ct"><span class="code-key">description:</span> Úsala siempre que pida</span></div>
+          <div class="code-row code-fm"><span class="ln">4</span><span class="ct">  generar el PDF, exportar o convertir.</span></div>
+          <div class="code-row code-fm"><span class="ln">5</span><span class="ct code-com">---</span></div>
+          <div class="code-row"><span class="ln">6</span><span class="ct"> </span></div>
+          <div class="code-row"><span class="ln">7</span><span class="ct code-com"># Generar PDF de la cotización</span></div>
+          <div class="code-row"><span class="ln">8</span><span class="ct">1. Toma la cotización aprobada</span></div>
+          <div class="code-row"><span class="ln">9</span><span class="ct">2. Aplica la plantilla (logo, ítems, condiciones)</span></div>
+          <div class="code-row"><span class="ln">10</span><span class="ct">3. Guárdalo como <span class="code-key">COT-###.pdf</span></span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ 14 · EL CLAUDE.md ══ -->
+  <section data-label="14 El CLAUDE.md" id="s14">
+    <div class="bg" style="background-image:url('assets/27305c4d-0438-4220-8cac-38d08a9cf427.jpg')"></div>
+    <div style="position:absolute; inset:0; display:grid; grid-template-columns:1fr 980px; gap:64px; padding:80px 100px 80px 120px; align-items:center;">
+      <div>
+        <div class="label-tag dark">Luego · las reglas de la casa</div>
+        <div class="title-anta dark" style="font-size:62px; line-height:1.05;">El <span style="color:var(--dark-green)">CLAUDE.md</span></div>
+        <div class="body-text dark" style="font-size:28px; margin-top:20px;">Se carga <strong>al inicio de cada sesión</strong> — aquí van las reglas del negocio (lo procedimental va en skills).</div>
+        <div style="font-family:'Poppins',sans-serif; font-weight:700; font-size:20px; letter-spacing:0.1em; text-transform:uppercase; color:var(--dark-green); margin-top:28px; margin-bottom:14px;">Qué lo hace bueno</div>
+        <div style="display:flex; flex-direction:column; gap:13px;">
+          <div style="display:flex; align-items:flex-start; gap:14px;"><span style="color:var(--dark-green);font-size:26px;line-height:1.25;">›</span><span style="font-family:'Poppins',sans-serif;font-size:23px;color:rgba(21,23,22,0.78);"><strong>Corto</strong> (bajo ~200 líneas): cada línea se carga en cada sesión</span></div>
+          <div style="display:flex; align-items:flex-start; gap:14px;"><span style="color:var(--dark-green);font-size:26px;line-height:1.25;">›</span><span style="font-family:'Poppins',sans-serif;font-size:23px;color:rgba(21,23,22,0.78);"><strong>Solo reglas siempre-verdaderas</strong>, no procedimientos</span></div>
+          <div style="display:flex; align-items:flex-start; gap:14px;"><span style="color:var(--dark-green);font-size:26px;line-height:1.25;">›</span><span style="font-family:'Poppins',sans-serif;font-size:23px;color:rgba(21,23,22,0.78);"><strong>Específico y verificable</strong> (no "sé profesional")</span></div>
+          <div style="display:flex; align-items:flex-start; gap:14px;"><span style="color:var(--dark-green);font-size:26px;line-height:1.25;">›</span><span style="font-family:'Poppins',sans-serif;font-size:23px;color:rgba(21,23,22,0.78);"><strong>Vivo</strong>: cada error del agente → una regla nueva</span></div>
+        </div>
+      </div>
+      <div class="mockup dark">
+        <div class="mockup-bar"><i class="r"></i><i class="y"></i><i class="g"></i><span>CLAUDE.md</span></div>
+        <div class="mockup-body code-ed" style="padding:26px 10px;">
+          <div class="code-row"><span class="ln">1</span><span class="ct code-com"># CLAUDE.md — Comatel</span></div>
+          <div class="code-row"><span class="ln">2</span><span class="ct"> </span></div>
+          <div class="code-row"><span class="ln">3</span><span class="ct code-com">## Reglas de cotización</span></div>
+          <div class="code-row"><span class="ln">4</span><span class="ct">- Cotizamos en <span class="code-key">COP</span>, IVA del <span class="code-key">19%</span>.</span></div>
+          <div class="code-row"><span class="ln">5</span><span class="ct">- Descuento máximo <span class="code-key">10%</span> sin aprobación.</span></div>
+          <div class="code-row"><span class="ln">6</span><span class="ct">- Toda cotización vence en <span class="code-key">15 días</span>.</span></div>
+          <div class="code-row"><span class="ln">7</span><span class="ct">- Nunca prometas fechas sin confirmar inventario.</span></div>
+          <div class="code-row"><span class="ln">8</span><span class="ct"> </span></div>
+          <div class="code-row"><span class="ln">9</span><span class="ct code-com">## Tono</span></div>
+          <div class="code-row"><span class="ln">10</span><span class="ct">- Trata de usted. Sin emojis.</span></div>
+          <div class="code-row"><span class="ln">11</span><span class="ct">- Firma: Equipo Comercial Comatel.</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ 17 · CONECTORES MCP SIN PERMISOS ══ -->
+  <section data-label="17 Conectores MCP sin permisos" id="s17">
+    <div class="bg" style="background-image:url('assets/27305c4d-0438-4220-8cac-38d08a9cf427.jpg')"></div>
+    <div style="position:absolute; inset:0; display:grid; grid-template-columns:1fr 940px; gap:60px; padding:70px 100px 70px 120px; align-items:center;">
+      <div>
+        <div class="label-tag dark">Pieza 3 · los accesos</div>
+        <div class="title-anta dark" style="font-size:56px; line-height:1.05;">El catálogo vive <span style="color:var(--dark-green)">fuera</span> del agente</div>
+        <div class="body-text dark" style="font-size:28px; margin-top:20px;">Conectamos el catálogo de precios en <strong>Airtable</strong> — cuenta gratis, sin permisos de TI. El agente lo lee por el <strong>MCP oficial</strong>.</div>
+        <div class="pill-row" style="margin-top:26px;">
+          <div class="pill">Cuenta gratis</div>
+          <div class="pill">MCP oficial</div>
+          <div class="pill">Sin permisos de TI</div>
+        </div>
+        <div class="ej-tip" style="margin-top:30px;"><b>El bombillo</b><span>Cambias un precio en Airtable → pides otra cotización → cotiza con el precio nuevo, <strong>sin tocar el agente</strong>.</span></div>
+      </div>
+      <div class="mockup">
+        <div class="mockup-bar"><i class="r"></i><i class="y"></i><i class="g"></i><span>Airtable — Catálogo de Precios</span></div>
+        <div style="background:#fff;">
+          <div style="display:grid; grid-template-columns:1.7fr 1fr 0.8fr; background:#f3f6f4; border-bottom:2px solid rgba(9,86,44,0.12); font-family:'Poppins',sans-serif; font-weight:700; font-size:17px; letter-spacing:0.06em; text-transform:uppercase; color:rgba(21,23,22,0.5);">
+            <div style="padding:20px 26px;">Producto</div>
+            <div style="padding:20px 20px;">Precio (COP)</div>
+            <div style="padding:20px 20px;">Unidad</div>
+          </div>
+          <div style="display:grid; grid-template-columns:1.7fr 1fr 0.8fr; border-bottom:1.5px solid rgba(9,86,44,0.08); font-family:'Poppins',sans-serif; font-size:23px; color:var(--near-black);">
+            <div style="padding:22px 26px; font-weight:600;">Cable UTP Cat6</div><div style="padding:22px 20px;">2.400</div><div style="padding:22px 20px; color:rgba(21,23,22,0.55);">metro</div>
+          </div>
+          <div style="display:grid; grid-template-columns:1.7fr 1fr 0.8fr; border-bottom:1.5px solid rgba(9,86,44,0.08); font-family:'Poppins',sans-serif; font-size:23px; color:var(--near-black); background:rgba(18,242,128,0.12);">
+            <div style="padding:22px 26px; font-weight:600; display:flex; align-items:center; gap:12px;">Switch 24 puertos <span style="font-family:'Poppins',sans-serif; font-weight:700; font-size:13px; letter-spacing:0.08em; text-transform:uppercase; color:#06210f; background:var(--green); border-radius:9999px; padding:3px 10px;">editado</span></div><div style="padding:22px 20px; font-weight:700; color:var(--dark-green);">395.000</div><div style="padding:22px 20px; color:rgba(21,23,22,0.55);">unidad</div>
+          </div>
+          <div style="display:grid; grid-template-columns:1.7fr 1fr 0.8fr; border-bottom:1.5px solid rgba(9,86,44,0.08); font-family:'Poppins',sans-serif; font-size:23px; color:var(--near-black);">
+            <div style="padding:22px 26px; font-weight:600;">Router empresarial</div><div style="padding:22px 20px;">520.000</div><div style="padding:22px 20px; color:rgba(21,23,22,0.55);">unidad</div>
+          </div>
+          <div style="display:grid; grid-template-columns:1.7fr 1fr 0.8fr; font-family:'Poppins',sans-serif; font-size:23px; color:var(--near-black);">
+            <div style="padding:22px 26px; font-weight:600;">Cámara IP domo</div><div style="padding:22px 20px;">180.000</div><div style="padding:22px 20px; color:rgba(21,23,22,0.55);">unidad</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ 18 · DIVISOR — PROBEMOS ══ -->
+  <section data-label="18 Divisor — Probemos el agente" id="s18">
+    <div class="bg" style="background-image:url('assets/c2-divisor.png')"></div>
+    <div class="content" style="padding:100px 180px;">
+      <div class="div-eyebrow">La hora de la verdad</div>
+      <h2 class="div-h2">PROBEMOS<br>EL <span>AGENTE</span></h2>
+    </div>
+  </section>
+
+  <!-- ══ 19 · LAS 3 PRUEBAS ══ -->
+  <section data-label="19 Las 3 pruebas" id="s19">
+    <div class="bg" style="background-image:url('assets/27305c4d-0438-4220-8cac-38d08a9cf427.jpg')"></div>
+    <div style="position:absolute; inset:0; padding:70px 120px; display:flex; flex-direction:column; justify-content:center;">
+      <div class="title-anta dark" style="font-size:56px; margin-bottom:30px;">Tres pruebas, en <span style="color:var(--dark-green)">este orden</span></div>
+      <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:24px;">
+        <div class="g-card" style="gap:14px;">
+          <div class="pat-head"><span class="g-num">01</span><span class="g-name">Caso feliz</span></div>
+          <div class="g-desc">"Cotiza 50 de X y 20 de Y para ACME." Verificas: consultó el catálogo (MCP), aplicó IVA (CLAUDE.md), siguió el proceso (skill), generó el PDF.</div>
+          <div class="pat-when" style="margin-top:auto;">Abrir el PDF = momento de aplausos.</div>
+        </div>
+        <div class="g-card hl" style="gap:14px;">
+          <div class="pat-head"><span class="g-num" style="color:var(--green);">02</span><span class="g-name" style="color:#fff;">Prueba de reglas · teatral</span></div>
+          <div class="g-desc" style="color:rgba(255,255,255,0.75);">"Hazle 25% de descuento." El agente debe negarse o pedir aprobación — el CLAUDE.md dice máximo 10%.</div>
+          <div class="pat-when" style="margin-top:auto; color:#06210f; background:var(--green); font-weight:600;">El jefe pidió violar la regla y el agente la defendió.</div>
+        </div>
+        <div class="g-card" style="gap:14px;">
+          <div class="pat-head"><span class="g-num">03</span><span class="g-name">Caso borde</span></div>
+          <div class="g-desc">Pides un producto que no está en el catálogo → debe decir que no está y preguntar, no inventar el precio.</div>
+          <div class="pat-when" style="margin-top:auto;">Si lo inventa: agregas la regla en vivo → CLAUDE.md vivo.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ 20 · DISEÑA TU AGENTE (ESTRELLA) ══ -->
+  <section data-label="20 Diseña TU agente" id="s20">
+    <div class="bg" style="background-image:url('assets/27305c4d-0438-4220-8cac-38d08a9cf427.jpg')"></div>
+    <div style="position:absolute; inset:0; padding:56px 100px; display:flex; flex-direction:column; justify-content:center;">
+      <div class="eyebrow-chip"><span class="dot"></span>Tu turno · ejercicio individual</div>
+      <div class="title-anta dark" style="font-size:56px; margin-top:18px; margin-bottom:22px;">Diseña <span style="color:var(--dark-green)">TU</span> agente</div>
+      <div style="display:grid; grid-template-columns:1.5fr 1fr; gap:30px;">
+        <div class="ws-card">
+          <div class="ws-field"><div class="ws-badge">1</div><div class="ws-label"><b>Mi agente:</b> nombre + qué tarea repetitiva me quita.</div></div>
+          <div class="ws-field"><div class="ws-badge">2</div><div class="ws-label"><b>Su CLAUDE.md:</b> 3 reglas de mi negocio que SIEMPRE debe respetar.</div></div>
+          <div class="ws-field"><div class="ws-badge">3</div><div class="ws-label"><b>Sus Skills:</b> 2 procedimientos que hoy hago manual y podría escribir como pasos.</div></div>
+          <div class="ws-field"><div class="ws-badge">4</div><div class="ws-label"><b>Su criterio de éxito verificable:</b> ¿cómo sé que hizo bien el trabajo?</div></div>
+        </div>
+        <div class="aid-card">
+          <div class="aid-h">Mini árbol de decisión</div>
+          <div class="aid-row"><span class="q">¿Es una regla?</span><svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg><span class="a">CLAUDE.md</span></div>
+          <div class="aid-row"><span class="q">¿Es un procedimiento?</span><svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg><span class="a">Skill</span></div>
+          <div style="margin-top:auto; font-family:'Poppins',sans-serif; font-size:20px; color:rgba(255,255,255,0.72); line-height:1.4; border-top:1px solid rgba(18,242,128,0.25); padding-top:18px;">3-4 voluntarios presentan el suyo en 1 minuto → feedback en vivo.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ 21 · CIERRE + CONTACTO ══ -->
+  <section data-label="21 Cierre + contacto" id="s21">
+    <div class="bg" style="background-image:url('assets/c3-cover.png')"></div>
+    <div style="position:absolute; inset:0; background:linear-gradient(180deg, rgba(8,16,12,0.72), rgba(8,16,12,0.85));"></div>
+    <div style="position:absolute; inset:0; padding:90px 120px; display:flex; flex-direction:column; justify-content:center; z-index:5;">
+      <div class="eyebrow-chip"><span class="dot"></span>Para llevar</div>
+      <div style="font-family:'Anta',sans-serif; font-size:64px; color:#fff; margin-top:22px; line-height:1.05;">Un agente es un <span style="color:var(--green)">empleado nuevo</span>.<br>Hazle la inducción.</div>
+      <div style="font-family:'Poppins',sans-serif; font-size:30px; color:rgba(255,255,255,0.8); margin-top:22px; max-width:1400px;">Reglas en el <strong style="color:#fff;">CLAUDE.md</strong> · proceso en las <strong style="color:#fff;">skills</strong> · datos en el <strong style="color:#fff;">conector</strong>. Empieza con un agente único y súbelo solo cuando se quede corto.</div>
+      <div style="margin-top:46px; display:flex; gap:24px; align-items:stretch;">
+        <div style="flex:1.2; background:rgba(9,86,44,0.5); border:2px solid var(--green); border-radius:20px; padding:32px 42px; backdrop-filter:blur(12px); display:flex; flex-direction:column; justify-content:center;">
+          <div style="font-family:'Poppins',sans-serif; font-weight:800; font-size:20px; letter-spacing:0.14em; text-transform:uppercase; color:var(--green); margin-bottom:10px;">Tu tarea</div>
+          <div style="font-family:'Tilt Neon',sans-serif; font-size:36px; color:#fff; line-height:1.2;">Llena tu plantilla y construye <strong style="color:var(--green)">tu primer agente</strong> esta semana.</div>
+        </div>
+        <div style="flex:1; background:rgba(255,255,255,0.06); border:1.5px solid rgba(18,242,128,0.3); border-radius:20px; padding:32px 42px; backdrop-filter:blur(12px); display:flex; flex-direction:column; justify-content:center; gap:14px;">
+          <div style="font-family:'Tilt Neon',sans-serif; font-size:32px; color:var(--green);">Gabriel Rincón Hoyos</div>
+          <div style="font-family:'Poppins',sans-serif; font-size:25px; color:rgba(255,255,255,0.85); display:flex; align-items:center; gap:12px;"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="rgba(18,242,128,0.9)" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.14 13.72 19.79 19.79 0 0 1 1.08 5.1 2 2 0 0 1 3.04 3h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.09 10.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 21 18z"/></svg>+57 (318) 349 1092</div>
+          <div style="font-family:'Poppins',sans-serif; font-size:25px; color:rgba(255,255,255,0.85); display:flex; align-items:center; gap:12px;"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="rgba(18,242,128,0.9)" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>g.rincon@colmenia.co</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</deck-stage>
+</body></html>

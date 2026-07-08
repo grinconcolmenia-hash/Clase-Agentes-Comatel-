@@ -1,0 +1,53 @@
+<!-- ARQUETIPO 13 · CONFIG PIES / MANOS (2 COLUMNAS)
+     Anatomía del agente para un ejercicio: Conectores (Pies, azul) + Skills (Manos, verde).
+     Cada panel: header (icon box de color + kicker + título Anta) + filas de items
+     (icon de marca + nombre + desc). Fondo claro. Puede llevar logo-stamp. -->
+<section data-label="13 Pies y Manos" id="s-config">
+  <div class="bg" style="background-image:url('assets/bg-claro.jpg')"></div>
+  <img class="logo-stamp" src="assets/logo.png" alt="Logo">
+  <div style="position:absolute; inset:0; padding:100px 120px; display:flex; flex-direction:column; justify-content:center;">
+    <div style="margin-bottom:60px;">
+      <div class="label-tag dark" style="color:var(--blue);">Configuración del ejercicio</div>
+      <div class="title-anta dark" style="font-size:80px; line-height:1.0; margin-top:8px;">Pies y Manos del Agente</div>
+      <div style="font-family:'Tilt Neon',sans-serif; font-size:32px; color:rgba(21,23,22,0.6); margin-top:18px;">Lo que Claude necesita para ejecutar la tarea</div>
+    </div>
+
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:36px;">
+      <!-- PIES (Conectores) -->
+      <div style="background:rgba(15,59,254,0.06); border:1.5px solid rgba(15,59,254,0.18); border-radius:24px; padding:44px;">
+        <div style="display:flex; align-items:center; gap:18px; margin-bottom:32px;">
+          <div style="width:64px; height:64px; border-radius:16px; background:var(--blue); display:flex; align-items:center; justify-content:center; flex-shrink:0;"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11V7a3 3 0 1 1 6 0v4"/><path d="M5 11h14v4a7 7 0 0 1-14 0z"/><path d="M9 18v3M15 18v3"/></svg></div>
+          <div>
+            <div style="font-family:'Poppins',sans-serif; font-size:20px; font-weight:600; letter-spacing:0.18em; text-transform:uppercase; color:rgba(15,59,254,0.6);">Pies</div>
+            <div style="font-family:'Anta',sans-serif; font-size:48px; color:var(--near-black); line-height:1;">Conectores</div>
+          </div>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:18px;">
+          <div style="display:flex; align-items:center; gap:20px; background:#fff; border:1.5px solid rgba(15,59,254,0.12); border-radius:16px; padding:22px 26px;">
+            <div style="width:54px; height:54px; border-radius:12px; border:1.5px solid rgba(21,23,22,0.08); display:flex; align-items:center; justify-content:center; flex-shrink:0;"><svg width="30" height="24" viewBox="0 0 32 24" fill="none"><path d="M2 4l14 9 14-9" stroke="#EA4335" stroke-width="2"/><rect x="1" y="3" width="30" height="18" rx="2" stroke="#EA4335" stroke-width="2"/></svg></div>
+            <div style="flex:1;"><div style="font-family:'Poppins',sans-serif; font-size:26px; font-weight:600; color:var(--near-black);">Gmail</div><div style="font-family:'Poppins',sans-serif; font-size:24px; color:rgba(21,23,22,0.55); margin-top:4px;">Lectura de correos</div></div>
+          </div>
+          <!-- repetir conectores -->
+        </div>
+      </div>
+
+      <!-- MANOS (Skills) -->
+      <div style="background:rgba(18,242,128,0.06); border:1.5px solid rgba(18,242,128,0.25); border-radius:24px; padding:44px;">
+        <div style="display:flex; align-items:center; gap:18px; margin-bottom:32px;">
+          <div style="width:64px; height:64px; border-radius:16px; background:var(--dark-green); display:flex; align-items:center; justify-content:center; flex-shrink:0;"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 11V6a2 2 0 0 0-4 0v5"/><path d="M14 10V4a2 2 0 0 0-4 0v6"/><path d="M10 10.5V6a2 2 0 0 0-4 0v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-1.4-6.4-3.2L1.6 14.5a2 2 0 0 1 2.8-2.8L7 14.2"/></svg></div>
+          <div>
+            <div style="font-family:'Poppins',sans-serif; font-size:20px; font-weight:600; letter-spacing:0.18em; text-transform:uppercase; color:rgba(9,86,44,0.7);">Manos</div>
+            <div style="font-family:'Anta',sans-serif; font-size:48px; color:var(--near-black); line-height:1;">Skills</div>
+          </div>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:18px;">
+          <div style="display:flex; align-items:center; gap:20px; background:#fff; border:1.5px solid rgba(18,242,128,0.25); border-radius:16px; padding:22px 26px;">
+            <div style="width:54px; height:54px; border-radius:12px; background:linear-gradient(135deg,var(--dark-green),var(--green)); display:flex; align-items:center; justify-content:center; flex-shrink:0;"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 6.4L21 9.2l-5 4.6 1.4 6.6L12 17l-5.4 3.4L8 13.8 3 9.2l6.6-.8z"/></svg></div>
+            <div style="flex:1;"><div style="font-family:'Poppins',sans-serif; font-size:26px; font-weight:600; color:var(--near-black);">Skill Creator</div><div style="font-family:'Poppins',sans-serif; font-size:24px; color:rgba(21,23,22,0.55); margin-top:4px;">Genera el prompt como skill reutilizable</div></div>
+          </div>
+          <!-- repetir skills -->
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

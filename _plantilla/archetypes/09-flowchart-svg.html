@@ -1,0 +1,41 @@
+<!-- ARQUETIPO 09 · FLOWCHART SVG
+     Mostrar un proceso/decisión como diagrama. Grid texto izq + SVG der dentro de
+     card blanca. Nodes (rect), decisión (rombo azul), loop dashed rojo, start/end
+     (ellipse, end con gradient). Fondo claro. Adaptar el SVG al proceso real;
+     ver clase1 #spsc para el ejemplo completo (comprar tiquetes). -->
+<section data-label="09 Proceso" id="s-flow">
+  <div class="bg" style="background-image:url('assets/bg-claro.jpg')"></div>
+  <div style="position:absolute; inset:0; display:grid; grid-template-columns:1fr 1010px; gap:64px; padding:80px 90px 80px 110px; align-items:center;">
+    <div style="display:flex; flex-direction:column; justify-content:center;">
+      <div class="label-tag dark">El concepto</div>
+      <div class="title-anta dark" style="font-size:60px; line-height:1.05;">Así entienden<br>los sistemas</div>
+      <div class="body-text dark" style="font-size:28px; margin-top:24px;">La IA <strong style="color:var(--near-black)">no adivina tu contexto</strong>: le das el <strong style="color:var(--dark-green)">proceso</strong> — pasos, decisiones y resultado esperado.</div>
+      <div class="eyebrow-chip blue" style="margin-top:28px;"><span class="dot"></span>Ejemplo → comprar tiquetes</div>
+    </div>
+    <div style="background:#fff; border:1.5px solid rgba(9,86,44,0.12); border-radius:24px; padding:34px 40px; box-shadow:0 12px 60px rgba(9,86,44,0.12);">
+      <svg viewBox="0 0 940 700" style="width:100%; height:auto; display:block;" font-family="Poppins, sans-serif">
+        <defs>
+          <marker id="ah" markerWidth="9" markerHeight="9" refX="7.5" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#0e7a40"/></marker>
+          <linearGradient id="endg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0f3bfe"/><stop offset="1" stop-color="#12f280"/></linearGradient>
+        </defs>
+        <!-- flechas verticales -->
+        <g stroke="#0e7a40" stroke-width="2.5" fill="none" marker-end="url(#ah)">
+          <line x1="360" y1="62" x2="360" y2="84"/>
+          <line x1="360" y1="134" x2="360" y2="156"/>
+        </g>
+        <!-- start -->
+        <ellipse cx="360" cy="34" rx="150" ry="28" fill="#0e7a40"/>
+        <text x="360" y="40" text-anchor="middle" font-size="19" font-weight="700" fill="#fff">Inicio</text>
+        <!-- paso -->
+        <rect x="160" y="86" width="400" height="48" rx="10" fill="#fff" stroke="#0e7a40" stroke-width="2"/>
+        <text x="360" y="115" text-anchor="middle" font-size="17" fill="#0f1512"><tspan font-weight="700" fill="#0e7a40">1 · </tspan>Primer paso del proceso</text>
+        <!-- decisión (rombo) -->
+        <polygon points="360,160 528,237 360,314 192,237" fill="#eaf0ff" stroke="#0f3bfe" stroke-width="2"/>
+        <text x="360" y="243" text-anchor="middle" font-size="17" font-weight="600" fill="#0f3bfe">¿Decisión?</text>
+        <!-- end -->
+        <ellipse cx="360" cy="360" rx="158" ry="30" fill="url(#endg)"/>
+        <text x="360" y="367" text-anchor="middle" font-size="19" font-weight="700" fill="#062c17">✓ Resultado</text>
+      </svg>
+    </div>
+  </div>
+</section>

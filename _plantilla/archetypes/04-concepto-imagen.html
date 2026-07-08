@@ -1,0 +1,23 @@
+<!-- ARQUETIPO 04 · CONCEPTO + IMAGEN
+     Explicar un concepto. Grid 1fr 820px: izquierda label + título Anta +
+     descripción + chips (.pill); derecha imagen hero en .img-frame. Fondo claro.
+     Variante azul: usar .label-tag con color blue y .pill.blue. -->
+<section data-label="04 Concepto" id="s-concepto">
+  <div class="bg" style="background-image:url('assets/bg-claro.jpg')"></div>
+  <div style="position:absolute; inset:0; display:grid; grid-template-columns:1fr 820px; gap:80px; padding:100px 100px 100px 120px; align-items:center;">
+    <div style="display:flex; flex-direction:column; justify-content:center;">
+      <div class="label-tag dark">El corazón del agente · Pieza 1</div>
+      <div class="title-anta dark" style="font-size:80px;">CLAUDE.md</div>
+      <div class="body-text dark" style="font-size:30px; margin-top:24px;">Es el corazón del agente: sus instrucciones, su memoria y su forma de comportarse. <strong style="color:var(--dark-green)">No lo programas — le das una identidad.</strong></div>
+      <div class="pill-row" style="margin-top:36px;">
+        <div class="pill">Memoria</div>
+        <div class="pill">Herramientas</div>
+        <div class="pill">Comportamiento</div>
+        <div class="pill">Contexto del proyecto</div>
+      </div>
+    </div>
+    <div class="img-frame">
+      <img src="assets/concepto-hero.png" alt="Concepto">
+    </div>
+  </div>
+</section>

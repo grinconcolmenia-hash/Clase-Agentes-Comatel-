@@ -1,0 +1,36 @@
+<!-- ARQUETIPO 11 · FLIP CARD (MAL vs BIEN) — INTERACTIVO
+     Contraste jugable: cara roja (mal) que voltea a cara verde (bien) con clic.
+     Transform 3D. Es interactivo — se dicta en vivo (el PDF lo aplana). -->
+<section data-label="11 Mal vs buen prompt" id="s-flip">
+  <div class="bg" style="background-image:url('assets/bg-claro.jpg')"></div>
+  <div style="position:absolute; inset:0; padding:64px 90px; display:flex; flex-direction:column;">
+    <div class="label-tag dark">El mismo objetivo, dos resultados</div>
+    <div class="title-anta dark" style="font-size:58px;">Mal prompt <span style="color:rgba(21,23,22,0.35)">vs.</span> <span style="color:var(--dark-green)">buen prompt</span></div>
+
+    <div class="flip-scene" onclick="this.querySelector('.flip-card').classList.toggle('flipped');" title="Clic para voltear">
+      <div class="flip-card">
+        <div class="flip-face ex-bad">
+          <div style="font-family:'Anta',sans-serif; font-size:34px; color:#c0392b; margin-bottom:18px;">✕ Mal prompt</div>
+          <div style="font-family:'Poppins',sans-serif; font-style:italic; font-size:50px; line-height:1.45; color:rgba(21,23,22,0.75);">«Investiga posibles proveedores.»</div>
+          <div style="font-family:'Poppins',sans-serif; font-size:22px; color:rgba(192,57,43,0.85); margin-top:28px;">Vago: sin rol, sin contexto, sin pasos ni formato.</div>
+          <div style="margin-top:auto; font-family:'Poppins',sans-serif; font-weight:600; font-size:22px; color:rgba(192,57,43,0.8);">↻ Haz clic para ver el buen prompt</div>
+        </div>
+        <div class="flip-face flip-back ex-good">
+          <div style="font-family:'Anta',sans-serif; font-size:34px; color:var(--dark-green); margin-bottom:18px;">✓ Buen prompt</div>
+          <div style="font-family:'Poppins',sans-serif; font-size:19px; line-height:1.5; color:rgba(21,23,22,0.78);"><strong style="color:var(--dark-green)">Rol.</strong> Eres experto en compras… <strong style="color:var(--dark-green)">Contexto.</strong> Somos CLIENTE… <strong style="color:var(--dark-green)">Pasos.</strong> 1) … 2) … <strong style="color:var(--dark-green)">Formato.</strong> Informe PDF con fuentes.</div>
+          <div style="margin-top:auto; font-family:'Poppins',sans-serif; font-weight:600; font-size:18px; color:rgba(9,86,44,0.7);">↺ Clic para volver</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  #s-flip .flip-scene { perspective:2400px; flex:1; min-height:0; margin-top:26px; cursor:pointer; }
+  #s-flip .flip-card { position:relative; width:100%; height:100%; transform-style:preserve-3d; transition:transform 0.75s cubic-bezier(.2,.8,.2,1); }
+  #s-flip .flip-card.flipped { transform:rotateY(180deg); }
+  #s-flip .flip-face { position:absolute; inset:0; backface-visibility:hidden; -webkit-backface-visibility:hidden; border-radius:24px; padding:44px 52px; display:flex; flex-direction:column; overflow:hidden; }
+  #s-flip .flip-back { transform:rotateY(180deg); }
+  #s-flip .ex-bad  { background:rgba(214,69,69,0.06); border:1.5px solid rgba(214,69,69,0.32); box-shadow:0 18px 44px rgba(214,69,69,0.10); }
+  #s-flip .ex-good { background:rgba(18,242,128,0.07); border:1.5px solid rgba(9,86,44,0.32); box-shadow:0 18px 44px rgba(9,86,44,0.12); }
+</style>

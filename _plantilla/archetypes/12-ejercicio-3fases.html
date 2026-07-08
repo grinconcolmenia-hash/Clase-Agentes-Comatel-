@@ -1,0 +1,28 @@
+<!-- ARQUETIPO 12 · EJERCICIO 3 FASES
+     Práctica paso a paso. Fila de cards (ghost-num + icon-box + título + desc)
+     conectadas por flechas verdes (chevron SVG), + strip de ejemplo oscuro abajo. -->
+<section data-label="12 Ejercicio" id="s-3fases">
+  <div class="bg" style="background-image:url('assets/bg-claro.jpg')"></div>
+  <div style="position:absolute; inset:0; padding:74px 100px; display:flex; flex-direction:column;">
+    <div class="label-tag" style="color:var(--blue);">Práctica</div>
+    <div class="title-anta dark" style="font-size:62px;">Ejercicio: de la idea al prompt</div>
+    <div class="body-text dark" style="font-size:27px; color:rgba(21,23,22,0.6); margin-top:8px;">Convierte una tarea de tu día en un prompt que la ejecute de principio a fin.</div>
+
+    <div style="display:flex; align-items:stretch; gap:8px; margin-top:36px; flex:1;">
+      <div class="card" style="flex:1; padding:38px 36px;">
+        <div class="card-bar"></div>
+        <div class="ghost-num" style="font-size:96px; top:14px; right:26px;">01</div>
+        <div class="icon-box" style="width:64px; height:64px; border-radius:16px; margin-bottom:24px;"><svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div>
+        <div style="font-family:'Anta',sans-serif; font-size:30px; color:var(--near-black); line-height:1.1; margin-bottom:14px;">Escoge una labor</div>
+        <div style="font-family:'Poppins',sans-serif; font-size:23px; color:rgba(21,23,22,0.62); line-height:1.45;">Una tarea repetitiva que quieras automatizar.</div>
+      </div>
+      <div style="display:flex; align-items:center; justify-content:center; flex-shrink:0;"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 6 15 12 9 18"/></svg></div>
+      <!-- repetir card 02, flecha, card 03 -->
+    </div>
+
+    <div style="margin-top:36px; display:flex; align-items:center; gap:16px; background:linear-gradient(135deg,#0e1a14,#0a120e); border-radius:16px; padding:24px 34px;">
+      <span style="font-family:'Poppins',sans-serif; font-weight:800; font-size:18px; letter-spacing:0.12em; text-transform:uppercase; color:var(--green);">Ejemplo</span>
+      <span style="font-family:'Poppins',sans-serif; font-size:25px; color:rgba(255,255,255,0.9);">«Buscar proveedores» → 4 pasos con decisiones → prompt con rol, contexto y formato.</span>
+    </div>
+  </div>
+</section>

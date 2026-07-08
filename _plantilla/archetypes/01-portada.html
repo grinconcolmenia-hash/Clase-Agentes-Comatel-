@@ -1,0 +1,33 @@
+<!-- ARQUETIPO 01 · PORTADA
+     Apertura. Fondo foto oscuro + recorte hero a la izquierda (con mask fade)
+     + texto alineado a la derecha: eyebrow chip + título Anta gigante + tag.
+     Requiere CSS local mínimo (recorte y layout de portada) — incluido abajo. -->
+<section data-label="01 Portada" id="s-cover">
+  <div class="bg" style="background-image:url('assets/portada-bg.jpg')"></div>
+  <img class="cover-hero" src="assets/portada-hero.png" alt="Hero IA">
+  <div class="cover-text">
+    <div class="eyebrow-chip" style="align-self:flex-end"><span class="dot"></span>COLMEN IA · CAPACITACIÓN · CLASE 1</div>
+    <h1>CLAUDE PARA <span style="color:var(--green)">CLIENTE</span></h1>
+    <div class="cover-line"></div>
+    <div class="cover-tag">Fundamentos, pensamiento sistemático y primeros usos</div>
+  </div>
+</section>
+
+<style>
+  #s-cover .cover-hero {
+    position:absolute; left:0; bottom:0; width:780px; height:1080px;
+    object-fit:contain; object-position:bottom center; mix-blend-mode:multiply;
+    -webkit-mask-image:linear-gradient(to right, rgba(0,0,0,0.95) 65%, rgba(0,0,0,0) 100%);
+            mask-image:linear-gradient(to right, rgba(0,0,0,0.95) 65%, rgba(0,0,0,0) 100%);
+  }
+  #s-cover .cover-text {
+    position:absolute; right:100px; top:50%; transform:translateY(-50%);
+    width:1050px; text-align:right; display:flex; flex-direction:column; align-items:flex-end;
+  }
+  #s-cover h1 { font-family:"Anta",sans-serif; font-size:112px; line-height:1.0;
+    letter-spacing:0.02em; color:var(--white); text-wrap:balance; margin-top:24px; }
+  #s-cover .cover-line { width:120px; height:5px; background:var(--green);
+    margin:36px 0; border-radius:3px; }
+  #s-cover .cover-tag { font-family:"Poppins",sans-serif; font-weight:300; font-size:30px;
+    color:rgba(255,255,255,0.7); letter-spacing:0.04em; }
+</style>

@@ -1,0 +1,24 @@
+<!-- ARQUETIPO 10 · ANATOMÍA N-CARDS
+     Descomponer algo en componentes. Grid de cards con .ghost-num (numeral fantasma)
+     + .icon-box (ícono línea) + título + descripción. Ej: 6 cards en grid 3×2.
+     Fondo claro (puede llevar glows radiales sutiles). -->
+<section data-label="10 Anatomía" id="s-anatomia">
+  <div class="bg" style="background-image:url('assets/bg-claro.jpg')"></div>
+  <div style="position:absolute; inset:0; background:radial-gradient(50% 70% at 12% 8%, rgba(18,242,128,0.16), transparent 55%), radial-gradient(50% 70% at 92% 96%, rgba(15,59,254,0.12), transparent 55%);"></div>
+  <div style="position:absolute; inset:0; padding:74px 100px; display:flex; flex-direction:column;">
+    <div class="label-tag dark">Prompting · qué hace a un buen prompt</div>
+    <div class="title-anta dark" style="font-size:64px;">Anatomía de un <span style="color:var(--dark-green)">buen prompt</span></div>
+    <div style="display:grid; grid-template-columns:repeat(3,1fr); grid-template-rows:1fr 1fr; gap:24px; margin-top:32px; flex:1;">
+
+      <div class="card" style="padding:30px 32px;">
+        <div class="card-bar" style="height:4px; background:linear-gradient(90deg,#0f3bfe,#12f280);"></div>
+        <div class="ghost-num">01</div>
+        <div class="icon-box" style="margin-bottom:18px;"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.2"/></svg></div>
+        <div style="font-family:'Poppins',sans-serif; font-weight:700; font-size:25px; color:var(--near-black); line-height:1.15; margin-bottom:10px;">Instrucción clara</div>
+        <div style="font-family:'Poppins',sans-serif; font-size:19px; color:rgba(21,23,22,0.6); line-height:1.5;">Inequívoca y específica, con el detalle suficiente.</div>
+      </div>
+      <!-- repetir cards 02..06 -->
+
+    </div>
+  </div>
+</section>
